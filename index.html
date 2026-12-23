@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan sholat interaktif</title>
+<meta name="claude:search" content="Aplikasi panduan sholat fardu langkah demi langkah dalam bahasa Indonesia. Pengguna memilih Subuh, Zuhur, Asar, Magrib atau Isya lalu mengikuti setiap gerakan dengan animasi posisi tubuh, bacaan Arab, latin, arti, dan dalil dari Al-Qur'an dan hadis yang tertaut ke quran.com dan sunnah.com. Ada bagian syarat dan rukun sholat, waktu dan jumlah rakaat, hal yang membatalkan, serta kuis. Mirip buku tuntunan sholat bergambar dalam warna pirus dan biru lazuardi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08262a);--ink:light-dark(#10282b,#e9f6f5);--mute:light-dark(#4b6466,#a9c6c4);
+--tq:light-dark(#0b7480,#1aa3ae);--tqd:#075a63;--lz:light-dark(#173f8a,#7fa6f0);--sf:#f2a516;
+--card:light-dark(#eef8f8,#0e3439);--line:light-dark(#cfe6e6,#1d4d52);--fig:light-dark(#173f8a,#cfe0ff);--fig2:light-dark(#0b7480,#5fd0d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0 0 .8em}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;font-size:clamp(24px,3vw,32px);line-height:2;text-align:right}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+a{color:var(--lz)}
+
+/* header */
+header.top{background:var(--tqd);color:#fff;position:relative;overflow:hidden}
+header.top::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 2l8 22 22 8-22 8-8 22-8-22-22-8 22-8z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%23fff'/%3E%3C/svg%3E")}
+header.top .wrap{position:relative;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+header.top p{max-width:60ch;color:#d9f2f2;margin:0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+
+/* simulator */
+.sim{background:var(--card)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.pick button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:700}
+.pick button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#fff}
+.pick small{font-weight:400;opacity:.8;margin-left:4px}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.figbox{background:var(--bg);border-radius:20px;padding:14px;position:sticky;top:76px}
+@media(max-width:760px){.figbox{position:static}}
+.figbox svg{width:100%;height:auto;display:block;max-height:46vh}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;color:var(--mute);font-size:15px;margin-top:8px}
+.raks{display:flex;gap:6px}
+.raks span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px;font-weight:800}
+.raks span.on{background:var(--sf);border-color:var(--sf);color:#1a1200}
+.raks span.done{background:var(--tq);border-color:var(--tq);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 0}
+.bar i{display:block;height:100%;background:var(--sf);transition:width .3s}
+.step .no{color:var(--tq);font-weight:800;font-size:15px}
+.step h2{margin-top:2px}
+.read{background:var(--bg);border-radius:16px;padding:16px 18px;margin:12px 0}
+.read .lat{font-style:italic;color:var(--lz);font-weight:600}
+.read .art{color:var(--mute)}
+.dalil{border-left:5px solid var(--sf);background:var(--bg);border-radius:0 16px 16px 0;padding:14px 18px;margin:12px 0}
+.dalil b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.dalil .src{font-weight:800;color:var(--lz);font-size:15px}
+.tip{font-size:15px;color:var(--mute)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fctl button{flex:1 1 140px;font-weight:700}.fctl .go{background:var(--sf);color:#1a1200}.fctl .bk{background:var(--card);color:var(--ink)}
+.fade{opacity:0;transition:opacity .4s}.fade.on{opacity:1}
+.dot{fill:var(--sf);transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
+#gD{opacity:0;transition:opacity .4s .5s}#gD.on{opacity:1}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.45}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{40%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(242,165,22,.25)}}
+.step>*{animation:rise .45s ease-out both}.step>*:nth-child(2){animation-delay:.05s}.step>*:nth-child(3){animation-delay:.1s}.step>*:nth-child(4){animation-delay:.16s}.step>*:nth-child(5){animation-delay:.22s}.step>*:nth-child(6){animation-delay:.28s}
+.read .ar{animation:rise .6s .2s ease-out both}
+.fctl .go.idle{animation:glow 2s ease-in-out infinite}
+.quiz .just button.ok{animation:pop .4s}.quiz .just button.no{animation:shake .45s}.quiz .just .ex{animation:rise .35s both}
+.score.bump{display:inline-block;animation:pop .4s}
+.raks span{transition:background .3s,transform .3s}.raks span.on{transform:scale(1.12)}
+.box,.rukun li{transition:transform .2s}.box:hover,.rukun li:hover{transform:translateY(-3px)}
+.src a,.ex a,.hsrc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ctl .go{background:var(--tq);color:#fff;font-weight:800;flex:1 1 160px}
+.ctl .bk{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:700}
+.list{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x mandatory}
+.list button{flex:none;scroll-snap-align:start;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:14px;padding:6px 12px;min-height:40px;border-radius:999px}
+.list button.cur{background:var(--lz);border-color:var(--lz);color:#fff}
+.list button.seen{border-color:var(--tq)}
+
+/* figure */
+.rug{fill:light-dark(#b33a3a,#8f2f35)}.rug2{fill:none;stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
+.bd{stroke:var(--fig);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ar2{stroke:var(--fig2);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.hd{fill:var(--fig)}.cap{fill:var(--sf)}
+.arrow{stroke:var(--sf);fill:none;stroke-width:4;stroke-linecap:round}
+.lbl{fill:var(--mute);font:600 11px "Plus Jakarta Sans",sans-serif}
+
+/* grid sections */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.box{background:var(--card);border-radius:18px;padding:18px 20px}
+.box h3{color:var(--tq)}
+.box ul,.box ol{margin:0;padding-left:1.2em}
+.box li{margin:.45em 0}
+.box .src{color:var(--lz);font-weight:700;font-size:14px}
+.rakbars{display:grid;gap:10px;margin:16px 0}
+.rk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center}
+.rk b{font-size:17px}
+.rk div{display:flex;gap:6px;flex-wrap:wrap}
+.rk i{display:block;height:34px;width:clamp(28px,7vw,56px);border-radius:8px;background:var(--tq)}
+.rk em{font-style:normal;color:var(--mute);font-size:14px;align-self:center;margin-left:6px}
+.total{font-size:clamp(40px,7vw,72px);font-weight:800;color:var(--sf);line-height:1}
+.times{display:grid;gap:8px}
+.times div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rukun{counter-reset:r;list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.rukun li{counter-increment:r;background:var(--bg);border-radius:12px;padding:10px 12px 10px 48px;position:relative;margin:0!important}
+.rukun li::before{content:counter(r);position:absolute;left:10px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--lz);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+
+/* quiz */
+.quiz{background:var(--lz);color:#fff}
+.quiz .q{background:rgba(255,255,255,.1);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.quiz .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:10px}
+.quiz .opts button{background:#fff;color:#10282b;text-align:left;font-weight:600}
+.quiz .opts button.ok{background:#3bd08b;color:#04210f}
+.quiz .opts button.no{background:#ff8a8a;color:#2a0505}
+.quiz .ex{margin-top:10px;font-size:15px;color:#dce6ff}
+.score{font-size:clamp(28px,4vw,40px);font-weight:800}
+.quiz .rs{background:var(--sf);color:#1a1200;font-weight:800}
+footer{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div>
+   <h1>Panduan sholat interaktif</h1>
+   <p>Ikuti sholat fardu gerakan demi gerakan, lengkap dengan bacaan Arab, latin, arti, dan dalilnya dari Al-Qur'an dan hadis.</p>
+  </div>
+  <p class="ar" style="font-size:26px;color:#fff">صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي<br><span class="hsrc" style="font:600 14px 'Plus Jakarta Sans',sans-serif;direction:ltr;display:block;text-align:right;color:#d9f2f2">"Sholatlah kalian sebagaimana kalian melihat aku sholat." HR. Al-Bukhari no. 631</span></p>
+ </div>
+</header>
+<nav class="scroll" aria-label="Bagian">
+ <a href="#praktik">Praktik sholat</a><a href="#waktu">Waktu &amp; rakaat</a><a href="#syarat">Syarat</a><a href="#rukun">Rukun</a><a href="#batal">Pembatal</a><a href="#kuis">Kuis</a>
+</nav>
+
+<section class="sim band" id="praktik">
+ <div class="wrap">
+  <h2>Pilih sholat, lalu ikuti tiap gerakan</h2>
+  <div class="pick" id="pick" role="group" aria-label="Pilih sholat"></div>
+  <div class="stage">
+   <div class="figbox">
+    <svg id="fig" viewBox="0 0 220 200" role="img" aria-label="Posisi tubuh"></svg>
+    <div class="meta"><span id="pname"></span><div class="raks" id="raks" aria-label="Rakaat"></div></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="fctl"><button id="play" class="go idle">Putar otomatis</button><button id="replay" class="bk">Ulangi gerakan</button></div>
+   </div>
+   <article class="step" id="step" aria-live="polite"></article>
+  </div>
+  <div class="list" id="list" aria-label="Daftar langkah"></div>
+  <p class="tip">Gambar memperagakan gerakan tiap langkah secara berulang; titik kuning pada sujud menandai tujuh anggota yang menempel ke lantai. Ketuk gambar untuk mengulang gerakan, atau tekan Putar otomatis untuk menjalankan sholat dari awal sampai salam. Tombol panah kiri dan kanan juga bisa dipakai. Setiap rujukan ayat dan hadis bisa diketuk untuk membuka sumbernya di quran.com dan sunnah.com. Urutan mengikuti tata cara yang umum diajarkan di Indonesia (mazhab Syafi'i); sebagian rincian sunnah berbeda antarmazhab.</p>
+ </div>
+</section>
+
+<section class="band" id="waktu">
+ <div class="wrap cols">
+  <div>
+   <h2>Lima waktu, 17 rakaat sehari</h2>
+   <div class="rakbars" id="rakbars"></div>
+   <p><span class="total">17</span> rakaat wajib setiap hari.</p>
+   <div class="dalil"><b>Dalil kewajiban</b>"Sesungguhnya sholat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman." <span class="src">QS. An-Nisa' [4]: 103</span><br>Sholat lima waktu diwajibkan pada peristiwa Isra Mikraj. <span class="src">HR. Al-Bukhari no. 349, Muslim no. 162</span></div>
+  </div>
+  <div class="box">
+   <h3>Batas waktu tiap sholat</h3>
+   <div class="times" id="times"></div>
+   <p class="src" style="margin-top:10px">Ringkasan dari hadis Abdullah bin 'Amr, HR. Muslim no. 612. Lihat juga QS. Al-Isra' [17]: 78 dan QS. Hud [11]: 114.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band sim" id="syarat">
+ <div class="wrap">
+  <h2>Syarat sebelum sholat</h2>
+  <div class="cols" id="syaratbox"></div>
+ </div>
+</section>
+
+<section class="band" id="rukun">
+ <div class="wrap">
+  <h2>13 rukun sholat</h2>
+  <p>Rukun adalah bagian inti. Jika satu rukun ditinggalkan dengan sengaja, sholatnya tidak sah; jika terlupa, rukun itu harus diulang lalu ditutup dengan sujud sahwi.</p>
+  <div class="box"><ol class="rukun" id="rukunlist"></ol></div>
+  <div class="dalil"><b>Dalil tuma'ninah (tenang di setiap gerakan)</b>Nabi ﷺ berkata kepada orang yang sholatnya kurang baik: "...kemudian rukuklah hingga engkau tenang dalam rukuk, kemudian bangkitlah hingga engkau berdiri tegak, kemudian sujudlah hingga engkau tenang dalam sujud..." <span class="src">HR. Al-Bukhari no. 757, Muslim no. 397</span></div>
+ </div>
+</section>
+
+<section class="band sim" id="batal">
+ <div class="wrap cols">
+  <div>
+   <h2>Hal yang membatalkan sholat</h2>
+   <div class="dalil"><b>Dalil larangan berbicara</b>"Sesungguhnya sholat ini tidak pantas ada di dalamnya sedikit pun perkataan manusia. Sholat itu hanyalah tasbih, takbir, dan membaca Al-Qur'an." <span class="src">HR. Muslim no. 537</span></div>
+  </div>
+  <div class="box"><ul id="batallist"></ul></div>
+ </div>
+</section>
+
+<section class="band quiz" id="kuis">
+ <div class="wrap">
+  <h2>Uji pemahamanmu</h2>
+  <p>Skor: <span class="score" id="score">0</span> dari <span id="qn"></span></p>
+  <div id="quiz"></div>
+  <button class="rs" id="reset">Ulangi kuis</button>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Nomor hadis mengikuti penomoran yang umum dipakai (Fuad Abdul Baqi untuk Muslim, Fathul Bari untuk Al-Bukhari). Untuk pendalaman, tanyakan kepada guru atau ustaz terpercaya.</div></footer>
+
+<script>
+{
+/* ---------- animated figure ---------- */
+const S0={t:[[110,58],[110,112]],l:[[110,112],[110,144],[110,176],[122,178]],a:[[112,64],[113,88],[114,110]],h:[110,38]};
+const SIT={t:[[102,104],[98,156]],l:[[98,160],[144,164],[100,176],[90,176]],a:[[106,110],[124,146],[140,156]],h:[104,84]};
+const K={
+stand:S0,
+takbir:{...S0,a:[[114,64],[132,76],[130,42]]},
+fold:{...S0,a:[[114,64],[116,92],[128,84]]},
+ruku:{t:[[140,106],[86,108]],l:[[86,112],[87,144],[88,176],[100,178]],a:[[134,110],[116,128],[98,146]],h:[156,104]},
+sujud:{t:[[140,158],[96,138]],l:[[96,140],[110,174],[70,176],[64,168]],a:[[138,162],[148,174],[170,176]],h:[156,166]},
+sit:SIT,tasy:SIT};
+const fig=document.getElementById("fig");
+fig.innerHTML=`<rect class="rug" x="24" y="178" width="176" height="10" rx="3"/><rect class="rug2" x="28" y="180" width="168" height="6" rx="2"/>
+<path id="gL" class="bd" stroke-width="18"/><path id="gT" class="bd" stroke-width="23"/><path id="gA" class="ar2" stroke-width="9"/><path id="gF" class="ar2" stroke-width="5"/>
+<circle id="gH" class="hd" r="14"/><path id="gC" class="cap"/>
+<g id="gD">${[[163,178],[170,178],[150,178],[110,178],[66,178]].map(p=>`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join("")}</g>
+<g id="gR" class="fade"><path class="arrow" d="M124 70 q24 -6 30 8"/><path class="arrow" d="M150 70 l4 8 l-9 1"/><text class="lbl" x="150" y="62">kanan</text></g>
+<g id="gLf" class="fade"><path class="arrow" d="M86 70 q-24 -6 -30 8"/><path class="arrow" d="M60 70 l-4 8 l9 1"/><text class="lbl" x="40" y="62">kiri</text></g>
+<text class="lbl" x="196" y="196" text-anchor="end">kiblat →</text>`;
+const cp=o=>JSON.parse(JSON.stringify(o));
+const mix=(a,b,k)=>Array.isArray(a)?a.map((v,i)=>mix(v,b[i],k)):a+(b-a)*k;
+let cur=cp(S0),cf=0,anim=0,lastPose="stand",seqTok=0;
+const pts=p=>"M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L");
+function draw(){
+ const g=id=>document.getElementById(id),[hx,hy]=cur.h,hand=cur.a[2];
+ g("gT").setAttribute("d",pts(cur.t));g("gL").setAttribute("d",pts(cur.l));g("gA").setAttribute("d",pts(cur.a));
+ g("gF").setAttribute("d",`M${hand[0]} ${hand[1]} l${10*cf} ${-8*cf}`);g("gF").style.opacity=cf;
+ g("gH").setAttribute("cx",hx);g("gH").setAttribute("cy",hy);
+ g("gC").setAttribute("d",`M${hx-12} ${hy-4} a12 12 0 0 1 24 0 z`);
+}
+function pose(name,x,from){
+ const to=K[name],f0=cf,f1=name==="tasy"?1:0,start=from?cp(K[from]):cp(cur);
+ if(from){cur=start;cf=from==="tasy"?1:0}
+ cancelAnimationFrame(anim);lastPose=name;
+ document.getElementById("gD").classList.toggle("on",name==="sujud");document.getElementById("gR").classList.toggle("on",x==="R");document.getElementById("gLf").classList.toggle("on",x==="L");
+ const D=matchMedia("(prefers-reduced-motion: reduce)").matches?0:750,t0=performance.now(),fs=cf;
+ const tick=now=>{const k=D?Math.min(1,(now-t0)/D):1,e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+  cur=mix(start,to,e);cf=fs+(f1-fs)*e;draw();if(k<1)anim=requestAnimationFrame(tick)};
+ anim=requestAnimationFrame(tick);
+ const tok=++seqTok;setTimeout(()=>{if(tok===seqTok){cancelAnimationFrame(anim);cur=cp(to);cf=f1;draw()}},D+150);
+}
+draw();
+
+/* ---------- step templates ---------- */
+const T={
+niat:{n:"Niat",pose:"stand",ar:"",lat:"",art:"",how:"Berdiri tegak menghadap kiblat. Niat cukup di dalam hati: menyengaja sholat {P} {R} rakaat karena Allah. Pandangan ke tempat sujud.",d:"\"Sesungguhnya setiap amal tergantung pada niatnya, dan setiap orang mendapatkan sesuai apa yang ia niatkan.\"",s:"HR. Al-Bukhari no. 1, Muslim no. 1907"},
+takbir:{n:"Takbiratul ihram",pose:"takbir",ar:"اللَّهُ أَكْبَرُ",lat:"Allāhu akbar",art:"Allah Mahabesar",how:"Angkat kedua tangan sejajar bahu atau telinga, telapak menghadap kiblat, sambil mengucapkan takbir.",d:"\"Kunci sholat adalah bersuci, pembukanya (yang mengharamkan hal di luar sholat) adalah takbir, dan penutupnya adalah salam.\" Ibnu Umar juga meriwayatkan Nabi ﷺ mengangkat kedua tangan sejajar bahu ketika memulai sholat.",s:"HR. Abu Dawud no. 61, At-Tirmidzi no. 3; HR. Al-Bukhari no. 735, Muslim no. 390"},
+iftitah:{n:"Bersedekap dan doa iftitah",pose:"fold",ar:"اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا ۝ وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لَا شَرِيكَ لَهُ وَبِذَٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ",lat:"Allāhu akbaru kabīrā, wal-ḥamdu lillāhi kaṡīrā, wa subḥānallāhi bukrataw wa aṣīlā. Wajjahtu wajhiya lillażī faṭaras-samāwāti wal-arḍa ḥanīfaw wa mā ana minal-musyrikīn. Inna ṣalātī wa nusukī wa maḥyāya wa mamātī lillāhi rabbil-'ālamīn. Lā syarīka lahū wa biżālika umirtu wa ana minal-muslimīn.",art:"Allah Mahabesar dengan sebesar-besarnya, segala puji bagi Allah dengan pujian yang banyak, Mahasuci Allah pada waktu pagi dan petang. Aku hadapkan wajahku kepada Zat yang menciptakan langit dan bumi dengan lurus, dan aku bukan termasuk orang-orang musyrik. Sesungguhnya sholatku, ibadahku, hidupku, dan matiku hanya untuk Allah, Tuhan seluruh alam. Tiada sekutu bagi-Nya, dengan itulah aku diperintah, dan aku termasuk orang-orang muslim.",how:"Letakkan tangan kanan di atas tangan kiri di dada. Doa iftitah hukumnya sunnah, dibaca pelan hanya di rakaat pertama.",d:"Wa'il bin Hujr melihat Nabi ﷺ meletakkan tangan kanannya di atas tangan kirinya. Ibnu Umar meriwayatkan seorang sahabat membuka sholat dengan \"Allāhu akbaru kabīrā...\", lalu Nabi ﷺ bersabda: \"Aku kagum dengannya, dibukakan untuknya pintu-pintu langit.\" Bagian \"Wajjahtu wajhiya...\" diriwayatkan Ali bin Abi Thalib sebagai bacaan Nabi ﷺ ketika memulai sholat.",s:"HR. Muslim no. 401; HR. Muslim no. 601; HR. Muslim no. 771"},
+fatihah:{n:"Membaca Al-Fatihah",pose:"fold",ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",lat:"Bismillāhir-raḥmānir-raḥīm. Al-ḥamdu lillāhi rabbil-'ālamīn. Ar-raḥmānir-raḥīm. Māliki yaumid-dīn. Iyyāka na'budu wa iyyāka nasta'īn. Ihdinaṣ-ṣirāṭal-mustaqīm. Ṣirāṭallażīna an'amta 'alaihim gairil-magḍūbi 'alaihim wa laḍ-ḍāllīn. (Āmīn)",art:"Dengan nama Allah Yang Maha Pengasih, Maha Penyayang. Segala puji bagi Allah, Tuhan seluruh alam. Yang Maha Pengasih, Maha Penyayang. Pemilik hari pembalasan. Hanya kepada-Mu kami menyembah dan hanya kepada-Mu kami mohon pertolongan. Tunjukilah kami jalan yang lurus, yaitu jalan orang-orang yang telah Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat.",how:"Al-Fatihah adalah rukun di setiap rakaat. Dibaca dengan tartil, lalu ucapkan \"Āmīn\".",d:"\"Tidak ada sholat bagi orang yang tidak membaca Al-Fatihah.\"",s:"HR. Al-Bukhari no. 756, Muslim no. 394"},
+surah:{n:"Membaca surah pendek",pose:"fold",ar:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",lat:"Qul huwallāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa lam yūlad. Wa lam yakul lahū kufuwan aḥad.",art:"Katakanlah: Dialah Allah Yang Maha Esa. Allah tempat meminta segala sesuatu. Dia tidak beranak dan tidak pula diperanakkan. Dan tidak ada sesuatu pun yang setara dengan Dia. (Contoh: QS. Al-Ikhlas; boleh surah atau ayat lain.)",how:"Sunnah membaca surah atau ayat Al-Qur'an setelah Al-Fatihah pada rakaat pertama dan kedua.",d:"Abu Qatadah meriwayatkan bahwa Nabi ﷺ pada dua rakaat pertama sholat Zuhur membaca Al-Fatihah dan dua surah, sedangkan pada dua rakaat terakhir hanya Al-Fatihah.",s:"HR. Al-Bukhari no. 776, Muslim no. 451"},
+ruku:{n:"Rukuk",pose:"ruku",ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ",lat:"Subḥāna rabbiyal-'aẓīm (3×)",art:"Mahasuci Tuhanku Yang Mahaagung",how:"Bertakbir sambil mengangkat tangan, lalu membungkuk. Punggung rata, kepala sejajar punggung, telapak tangan menggenggam lutut. Tenang (tuma'ninah) sebelum bangkit.",d:"Hudzaifah meriwayatkan bahwa Nabi ﷺ dalam rukuknya membaca \"Subḥāna rabbiyal-'aẓīm\" dan dalam sujudnya \"Subḥāna rabbiyal-a'lā\".",s:"HR. Muslim no. 772"},
+itidal:{n:"I'tidal",pose:"stand",ar:"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمَاوَاتِ وَالْأَرْضِ، وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ، أَهْلَ الثَّنَاءِ وَالْمَجْدِ، أَحَقُّ مَا قَالَ الْعَبْدُ، وَكُلُّنَا لَكَ عَبْدٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",lat:"Sami'allāhu liman ḥamidah. Rabbanā lakal-ḥamdu mil'as-samāwāti wal-arḍi, wa mil'a mā syi'ta min syai'in ba'du, ahlaṡ-ṡanā'i wal-majdi, aḥaqqu mā qālal-'abdu, wa kullunā laka 'abdun. Allāhumma lā māni'a limā a'ṭaita, wa lā mu'ṭiya limā mana'ta, wa lā yanfa'u żal-jaddi minkal-jaddu.",art:"Allah mendengar orang yang memuji-Nya. Wahai Tuhan kami, bagi-Mu segala puji sepenuh langit dan bumi, dan sepenuh apa saja yang Engkau kehendaki setelah itu. Engkaulah yang berhak atas sanjungan dan kemuliaan. Itulah ucapan paling benar dari seorang hamba, dan kami semua adalah hamba-Mu. Ya Allah, tidak ada yang dapat menghalangi apa yang Engkau berikan, tidak ada yang dapat memberi apa yang Engkau halangi, dan tidak berguna kekayaan orang yang kaya di hadapan-Mu.",how:"Bangkit dari rukuk sambil mengangkat tangan dan membaca \"Sami'allāhu liman ḥamidah\". Setelah berdiri tegak dan tenang, lanjutkan dengan doa i'tidal. Versi pendek \"Rabbanā wa lakal-ḥamd\" juga sah.",d:"Abu Sa'id Al-Khudri meriwayatkan bahwa ketika Rasulullah ﷺ mengangkat kepala dari rukuk, beliau membaca \"Rabbanā lakal-ḥamdu mil'as-samāwāti wal-arḍi...\" hingga \"...wa lā yanfa'u żal-jaddi minkal-jaddu\". Bacaan \"Sami'allāhu liman ḥamidah\" saat bangkit diriwayatkan Abu Hurairah.",s:"HR. Muslim no. 477; HR. Al-Bukhari no. 789, Muslim no. 392"},
+sujud:{n:"Sujud",pose:"sujud",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى",lat:"Subḥāna rabbiyal-a'lā (3×)",art:"Mahasuci Tuhanku Yang Mahatinggi",how:"Turun sambil bertakbir. Tujuh anggota menempel ke lantai: dahi bersama hidung, dua telapak tangan, dua lutut, dan ujung jari kedua kaki. Siku diangkat, tidak menempel ke lantai.",d:"\"Aku diperintahkan sujud di atas tujuh tulang: dahi (beliau menunjuk ke hidungnya), kedua tangan, kedua lutut, dan ujung kedua kaki.\" Juga: \"Keadaan seorang hamba paling dekat dengan Tuhannya adalah ketika ia sujud, maka perbanyaklah doa.\"",s:"HR. Al-Bukhari no. 812, Muslim no. 490; HR. Muslim no. 482"},
+duduk:{n:"Duduk di antara dua sujud",pose:"sit",ar:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاجْبُرْنِي وَاهْدِنِي وَارْزُقْنِي",lat:"Allāhummagfir lī warḥamnī wajburnī wahdinī warzuqnī.",art:"Ya Allah, ampunilah aku, rahmatilah aku, cukupkanlah kekuranganku, berilah aku petunjuk, dan berilah aku rezeki.",how:"Bangkit sambil bertakbir, duduk iftirasy: duduk di atas telapak kaki kiri, kaki kanan ditegakkan dengan jari menghadap kiblat. Tangan di atas paha.",d:"Ibnu Abbas meriwayatkan Nabi ﷺ membaca doa ini di antara dua sujud.",s:"HR. At-Tirmidzi no. 284 (lafaz serupa di Abu Dawud no. 850; sebagian ulama menilai sanadnya lemah)"},
+sujud2:{n:"Sujud kedua",pose:"sujud",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى",lat:"Subḥāna rabbiyal-a'lā (3×)",art:"Mahasuci Tuhanku Yang Mahatinggi",how:"Bertakbir lalu sujud kembali seperti sujud pertama, dengan tenang.",d:"Dalam hadis tentang orang yang sholatnya kurang baik, Nabi ﷺ memerintahkan: \"...kemudian sujudlah hingga engkau tenang dalam sujud, kemudian bangkitlah hingga engkau tenang dalam duduk, kemudian sujudlah hingga engkau tenang dalam sujud.\"",s:"HR. Al-Bukhari no. 757, Muslim no. 397"},
+bangkit:{n:"Bangkit ke rakaat berikutnya",pose:"stand",ar:"اللَّهُ أَكْبَرُ",lat:"Allāhu akbar",art:"Allah Mahabesar",how:"Bangkit berdiri sambil bertakbir untuk rakaat ke-{N}. Lalu bersedekap kembali.",d:"Abu Hurairah meriwayatkan Nabi ﷺ bertakbir setiap kali turun dan bangkit dalam sholat.",s:"HR. Al-Bukhari no. 789, Muslim no. 392"},
+tasyawal:{n:"Tasyahud awal",pose:"tasy",ar:"التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",lat:"At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt. As-salāmu 'alaika ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh. As-salāmu 'alainā wa 'alā 'ibādillāhiṣ-ṣāliḥīn. Asyhadu allā ilāha illallāh, wa asyhadu anna Muḥammadan 'abduhū wa rasūluh.",art:"Segala penghormatan, sholat, dan kebaikan milik Allah. Semoga keselamatan, rahmat Allah, dan berkah-Nya tercurah kepadamu wahai Nabi. Semoga keselamatan tercurah kepada kami dan hamba-hamba Allah yang saleh. Aku bersaksi tiada tuhan selain Allah, dan aku bersaksi Muhammad adalah hamba dan utusan-Nya.",how:"Setelah sujud kedua rakaat ke-2, duduk iftirasy. Tangan kanan di paha kanan, jari telunjuk diisyaratkan ketika syahadat. Setelah selesai, bangkit untuk rakaat ke-3.",d:"Ibnu Mas'ud berkata Nabi ﷺ mengajarkan bacaan tasyahud ini sebagaimana beliau mengajarkan surah Al-Qur'an.",s:"HR. Al-Bukhari no. 831, Muslim no. 402"},
+tasyakhir:{n:"Tasyahud akhir",pose:"tasy",ar:"التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",lat:"At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt. As-salāmu 'alaika ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh. As-salāmu 'alainā wa 'alā 'ibādillāhiṣ-ṣāliḥīn. Asyhadu allā ilāha illallāh, wa asyhadu anna Muḥammadan 'abduhū wa rasūluh.",art:"Bacaannya sama dengan tasyahud awal.",how:"Pada rakaat terakhir, duduk tawarruk (pada sholat yang memiliki dua tasyahud): pantat menempel lantai, kaki kiri dikeluarkan di bawah kaki kanan. Pada sholat Subuh cukup duduk seperti biasa.",d:"\"Apabila salah seorang dari kalian duduk dalam sholat, hendaklah ia mengucapkan: At-taḥiyyātu lillāh...\"",s:"HR. Al-Bukhari no. 831, Muslim no. 402"},
+shalawat:{n:"Shalawat Ibrahimiyah",pose:"tasy",ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",lat:"Allāhumma ṣalli 'alā Muḥammadin wa 'alā āli Muḥammad, kamā ṣallaita 'alā Ibrāhīma wa 'alā āli Ibrāhīm, innaka ḥamīdum majīd. Allāhumma bārik 'alā Muḥammadin wa 'alā āli Muḥammad, kamā bārakta 'alā Ibrāhīma wa 'alā āli Ibrāhīm, innaka ḥamīdum majīd.",art:"Ya Allah, limpahkanlah shalawat kepada Muhammad dan keluarga Muhammad sebagaimana Engkau limpahkan kepada Ibrahim dan keluarga Ibrahim. Sungguh Engkau Maha Terpuji, Maha Mulia. Ya Allah, berkahilah Muhammad dan keluarga Muhammad sebagaimana Engkau berkahi Ibrahim dan keluarga Ibrahim. Sungguh Engkau Maha Terpuji, Maha Mulia.",how:"Dibaca setelah tasyahud akhir, masih dalam posisi duduk.",d:"Ka'ab bin 'Ujrah meriwayatkan para sahabat bertanya bagaimana cara bershalawat kepada Nabi ﷺ, lalu beliau mengajarkan bacaan ini.",s:"HR. Al-Bukhari no. 3370, Muslim no. 406"},
+doa:{n:"Doa sebelum salam",pose:"tasy",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",lat:"Allāhumma innī a'ūżu bika min 'ażābi jahannam, wa min 'ażābil-qabr, wa min fitnatil-maḥyā wal-mamāt, wa min syarri fitnatil-masīḥid-dajjāl.",art:"Ya Allah, aku berlindung kepada-Mu dari azab Jahanam, dari azab kubur, dari fitnah kehidupan dan kematian, serta dari keburukan fitnah Al-Masih Ad-Dajjal.",how:"Sunnah berdoa sebelum salam. Doa ini dianjurkan secara khusus.",d:"\"Apabila salah seorang dari kalian selesai dari tasyahud akhir, hendaklah ia berlindung kepada Allah dari empat perkara...\"",s:"HR. Muslim no. 588"},
+salamR:{n:"Salam ke kanan",pose:"tasy",x:"R",ar:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",lat:"As-salāmu 'alaikum wa raḥmatullāh",art:"Semoga keselamatan dan rahmat Allah tercurah kepada kalian",how:"Menoleh ke kanan sambil mengucapkan salam. Salam pertama adalah rukun penutup sholat.",d:"Sa'ad bin Abi Waqqash berkata: \"Aku melihat Rasulullah ﷺ salam ke kanan dan ke kiri hingga terlihat putih pipinya.\"",s:"HR. Muslim no. 582"},
+salamL:{n:"Salam ke kiri",pose:"tasy",x:"L",ar:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",lat:"As-salāmu 'alaikum wa raḥmatullāh",art:"Semoga keselamatan dan rahmat Allah tercurah kepada kalian",how:"Menoleh ke kiri sambil mengucapkan salam. Sholat selesai. Lanjutkan dengan zikir dan doa.",d:"\"...dan penutupnya adalah salam.\"",s:"HR. Abu Dawud no. 61, At-Tirmidzi no. 3"}
+};
+
+const PR=[{k:"subuh",n:"Subuh",r:2},{k:"zuhur",n:"Zuhur",r:4},{k:"asar",n:"Asar",r:4},{k:"magrib",n:"Magrib",r:3},{k:"isya",n:"Isya",r:4}];
+
+function build(p){
+ const seq=[];const add=(t,r)=>seq.push({t,r});
+ add("niat",1);add("takbir",1);add("iftitah",1);
+ for(let r=1;r<=p.r;r++){
+  if(r>1){add("bangkit",r)}
+  add("fatihah",r);if(r<=2)add("surah",r);
+  add("ruku",r);add("itidal",r);add("sujud",r);add("duduk",r);add("sujud2",r);
+  if(r===2&&p.r>2)add("tasyawal",r);
+ }
+ ["tasyakhir","shalawat","doa","salamR","salamL"].forEach(t=>add(t,p.r));
+ return seq;
+}
+
+/* ---------- state ---------- */
+let st={p:0,i:0,seen:{},quiz:{}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let seq=[];
+
+function render(){
+ const p=PR[st.p];seq=build(p);
+ if(st.i>=seq.length)st.i=0;
+ const cur=seq[st.i],t=T[cur.t];
+ st.seen[p.k+st.i]=1;
+ $("pick").innerHTML=PR.map((x,j)=>`<button aria-pressed="${j===st.p}" data-p="${j}">${x.n}<small>${x.r} rakaat</small></button>`).join("");
+ let prevPose=t.pose;for(let j=st.i-1;j>=0;j--){const q=T[seq[j].t].pose;if(q!==t.pose){prevPose=q;break}}fig.dataset.prev=prevPose;pose(t.pose,t.x,prevPose!==t.pose?prevPose:null);loop();
+ $("pname").textContent=`${p.n} · langkah ${st.i+1} dari ${seq.length}`;
+ $("raks").innerHTML=Array.from({length:p.r},(_,j)=>`<span class="${j+1===cur.r?'on':j+1<cur.r?'done':''}">${j+1}</span>`).join("");
+ $("prog").style.width=((st.i+1)/seq.length*100)+"%";
+ const fill=s=>s.replace("{P}",p.n).replace("{R}",p.r).replace("{N}",cur.r);
+ let note="";
+ if(p.k==="subuh"&&cur.t==="itidal"&&cur.r===2)note=`<p class="tip"><b>Catatan:</b> dalam mazhab Syafi'i, pada i'tidal rakaat kedua sholat Subuh disunnahkan membaca doa qunut sebelum sujud.</p>`;
+ if(cur.t==="fatihah"&&cur.r>=3)note=`<p class="tip">Pada rakaat ke-3 dan ke-4 cukup membaca Al-Fatihah tanpa surah.</p>`;
+ if(p.k==="subuh"&&cur.t==="tasyakhir")note=`<p class="tip">Sholat Subuh hanya punya satu tasyahud, jadi duduknya iftirasy.</p>`;
+ $("step").innerHTML=`<div class="no">Rakaat ${cur.r} · ${t.ar?'Gerakan dan bacaan':'Persiapan'}</div><h2>${t.n}</h2><p>${fill(t.how)}</p>`+
+  (t.ar?`<div class="read"><p class="ar" lang="ar">${t.ar}</p><p class="lat">${t.lat}</p><p class="art">${t.art}</p></div>`:"")+
+  note+`<div class="dalil"><b>Dalil</b>${t.d} <span class="src">${t.s}</span></div>`+
+  `<div class="ctl"><button class="bk" id="prev" ${st.i===0?'disabled':''}>Sebelumnya</button><button class="go" id="next">${st.i===seq.length-1?'Mulai lagi':'Langkah berikutnya'}</button></div>`;
+ $("list").innerHTML=seq.map((s,j)=>`<button data-i="${j}" class="${j===st.i?'cur':st.seen[p.k+j]?'seen':''}">${j+1}. ${T[s.t].n}${s.t==='fatihah'||s.t==='ruku'?' (R'+s.r+')':''}</button>`).join("");
+ linkAll();
+ const c=$("list").querySelector(".cur");if(c)$("list").scrollTo({left:c.offsetLeft-$("list").offsetLeft-40,behavior:"smooth"});
+}
+function go(d){st.i=Math.max(0,Math.min(seq.length-1,st.i+d));render()}
+$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stopPlay();st.p=+b.dataset.p;st.i=0;render()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.i=+b.dataset.i;render()}});
+$("step").addEventListener("click",e=>{if(e.target.id==="next"){st.i===seq.length-1?(st.i=0,render()):go(1)}if(e.target.id==="prev")go(-1)});
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+let timer=0,lp=0;
+function loop(){clearInterval(lp);if(matchMedia("(prefers-reduced-motion: reduce)").matches||fig.dataset.prev===T[seq[st.i].t].pose)return;
+ lp=setInterval(()=>{if(document.hidden)return;$("replay").click()},2600)}
+function stopPlay(){clearInterval(timer);timer=0;$("play").textContent="Putar otomatis";$("play").classList.add("idle")}
+$("play").addEventListener("click",()=>{if(timer)return stopPlay();$("play").textContent="Jeda";$("play").classList.remove("idle");if(st.i===seq.length-1){st.i=0;render()}
+ timer=setInterval(()=>{if(st.i>=seq.length-1)return stopPlay();go(1)},3200)});
+$("replay").addEventListener("click",()=>{const t=T[seq[st.i].t];pose(t.pose,t.x,fig.dataset.prev||"stand")});
+fig.addEventListener("click",()=>$("replay").click());
+
+/* ---------- links to sources ---------- */
+const A=(u,m)=>`<a href="${u}" target="_blank" rel="noopener">${m}</a>`;
+function lk(el){if(el.dataset.lk)return;el.dataset.lk=1;el.innerHTML=el.innerHTML
+ .replace(/Al-Bukhari no\. (\d+)/g,(m,n)=>A("https://sunnah.com/bukhari:"+n,m))
+ .replace(/Muslim no\. (\d+)/g,(m,n)=>A("https://sunnah.com/muslim:"+n,m))
+ .replace(/Abu Dawud no\. (\d+)/g,(m,n)=>A("https://sunnah.com/abudawud:"+n,m))
+ .replace(/At-Tirmidzi no\. (\d+)/g,(m,n)=>A("https://sunnah.com/tirmidhi:"+n,m))
+ .replace(/QS\. [A-Za-z'\- ]+ \[(\d+)\]: (\d+)/g,(m,a,b)=>A(`https://quran.com/${a}/${b}`,m))}
+const linkAll=()=>document.querySelectorAll(".src,.ex,.hsrc").forEach(lk);
+
+/* ---------- static sections ---------- */
+const TM=[["Subuh","Sejak terbit fajar sadik hingga matahari terbit."],["Zuhur","Sejak matahari tergelincir dari tengah langit hingga masuk waktu Asar."],["Asar","Hingga matahari menguning (waktu darurat sampai terbenam)."],["Magrib","Sejak matahari terbenam hingga hilangnya mega merah."],["Isya","Hingga pertengahan malam (waktu darurat sampai fajar)."]];
+$("times").innerHTML=TM.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+$("rakbars").innerHTML=PR.map(p=>`<div class="rk"><b>${p.n}</b><div>${"<i></i>".repeat(p.r)}<em>${p.r} rakaat</em></div></div>`).join("");
+
+const SY=[
+["Syarat wajib",["Beragama Islam","Balig (dewasa)","Berakal sehat","Suci dari haid dan nifas bagi perempuan"],"Anak diperintahkan sholat sejak usia 7 tahun sebagai latihan. HR. Abu Dawud no. 495"],
+["Suci dari hadas",["Hadas kecil dihilangkan dengan wudu","Hadas besar dihilangkan dengan mandi wajib","Jika tidak ada air atau sakit, boleh tayamum"],"QS. Al-Ma'idah [5]: 6 · \"Allah tidak menerima sholat salah seorang dari kalian jika ia berhadas hingga ia berwudu.\" HR. Al-Bukhari no. 6954, Muslim no. 225"],
+["Suci dari najis",["Badan","Pakaian","Tempat sholat"],"\"Dan pakaianmu, bersihkanlah.\" QS. Al-Muddassir [74]: 4"],
+["Menutup aurat",["Laki-laki: antara pusar dan lutut","Perempuan: seluruh tubuh kecuali wajah dan telapak tangan"],"\"Wahai anak cucu Adam, pakailah pakaianmu yang bagus pada setiap (memasuki) masjid.\" QS. Al-A'raf [7]: 31"],
+["Menghadap kiblat",["Menghadap Ka'bah di Masjidil Haram","Bila ragu, berijtihad mencari arah terbaik"],"\"Maka hadapkanlah wajahmu ke arah Masjidil Haram.\" QS. Al-Baqarah [2]: 144"],
+["Masuk waktu",["Sholat sebelum waktunya tidak sah","Yakin atau dugaan kuat bahwa waktu sudah masuk"],"QS. An-Nisa' [4]: 103"]];
+$("syaratbox").innerHTML=SY.map(s=>`<div class="box"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join("")}</ul><p class="src" style="margin-top:10px">${s[2]}</p></div>`).join("");
+
+const RK=["Niat","Berdiri bagi yang mampu (sholat fardu)","Takbiratul ihram","Membaca Al-Fatihah di setiap rakaat","Rukuk dengan tuma'ninah","I'tidal dengan tuma'ninah","Sujud dua kali dengan tuma'ninah","Duduk di antara dua sujud dengan tuma'ninah","Duduk tasyahud akhir","Membaca tasyahud akhir","Membaca shalawat atas Nabi setelah tasyahud akhir","Salam yang pertama","Tertib (berurutan)"];
+$("rukunlist").innerHTML=RK.map(x=>`<li>${x}</li>`).join("");
+
+const BT=["Berhadas, misalnya buang angin","Terkena najis yang tidak dimaafkan dan tidak segera dibuang","Berbicara dengan sengaja di luar bacaan sholat","Makan atau minum","Banyak bergerak di luar gerakan sholat tanpa keperluan","Tertawa terbahak-bahak","Terbuka aurat dan tidak segera ditutup","Berpaling dari kiblat dengan dada","Meninggalkan rukun atau syarat dengan sengaja","Murtad atau berniat keluar dari sholat"];
+$("batallist").innerHTML=BT.map(x=>`<li>${x}</li>`).join("");
+
+/* ---------- quiz ---------- */
+const QZ=[
+["Berapa jumlah rakaat sholat Magrib?",["2","3","4"],1,"Magrib 3 rakaat, dengan tasyahud awal setelah rakaat kedua."],
+["Apa yang wajib dibaca di setiap rakaat?",["Doa iftitah","Surah Al-Ikhlas","Al-Fatihah"],2,"\"Tidak ada sholat bagi orang yang tidak membaca Al-Fatihah.\" HR. Al-Bukhari no. 756, Muslim no. 394."],
+["Bacaan saat sujud adalah...",["Subḥāna rabbiyal-a'lā","Subḥāna rabbiyal-'aẓīm","Sami'allāhu liman ḥamidah"],0,"Subḥāna rabbiyal-a'lā saat sujud, Subḥāna rabbiyal-'aẓīm saat rukuk. HR. Muslim no. 772."],
+["Berapa anggota tubuh yang menempel saat sujud?",["5","7","9"],1,"Dahi bersama hidung, dua telapak tangan, dua lutut, dan ujung jari dua kaki. HR. Al-Bukhari no. 812, Muslim no. 490."],
+["Ayat yang memerintahkan menghadap kiblat ke Masjidil Haram adalah...",["QS. Al-Baqarah: 144","QS. An-Nisa': 103","QS. Al-Ma'idah: 6"],0,"QS. Al-Baqarah [2]: 144."],
+["Kapan doa \"Rabbanā wa lakal-ḥamd\" dibaca?",["Saat rukuk","Saat i'tidal","Saat duduk di antara dua sujud"],1,"Dibaca saat sudah berdiri tegak dari rukuk. HR. Al-Bukhari no. 789, Muslim no. 392."],
+["Apa makna tuma'ninah?",["Membaca dengan suara keras","Tenang sejenak di setiap gerakan","Mengangkat tangan saat takbir"],1,"\"...rukuklah hingga engkau tenang dalam rukuk...\" HR. Al-Bukhari no. 757, Muslim no. 397."],
+["Sholat Subuh memiliki berapa tasyahud?",["Satu","Dua","Tiga"],0,"Subuh hanya 2 rakaat, jadi hanya ada tasyahud akhir."]
+];
+function rq(){
+ let sc=0;
+ $("quiz").innerHTML=QZ.map((q,i)=>{const a=st.quiz[i];if(a===q[2])sc++;
+  return `<div class="q"><b>${i+1}. ${esc(q[0])}</b><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" ${a!=null?'disabled':''} class="${a!=null?(j===q[2]?'ok':j===a?'no':''):''}">${esc(o)}</button>`).join("")}</div>${a!=null?`<div class="ex">${a===q[2]?'Benar.':'Belum tepat.'} ${esc(q[3])}</div>`:''}</div>`}).join("");
+ $("score").textContent=sc;$("qn").textContent=QZ.length;linkAll();
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;st.quiz[b.dataset.q]=+b.dataset.o;rq();const q=$("quiz").children[b.dataset.q];q.classList.add("just");$("score").classList.remove("bump");void $("score").offsetWidth;$("score").classList.add("bump")});
+$("reset").addEventListener("click",()=>{st.quiz={};rq()});
+
+/* ---------- boot with state kept across reloads ---------- */
+function start(d){if(d&&typeof d.p==="number")st=Object.assign(st,d);render();rq();linkAll()}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+addEventListener("claude:export",e=>e.detail?.setRows?.("#list",seq.map((s,j)=>({Langkah:j+1,Rakaat:s.r,Nama:T[s.t].n,Latin:T[s.t].lat,Arti:T[s.t].art,Dalil:T[s.t].s}))));
+}
+</script>
+</body>
+</html>
