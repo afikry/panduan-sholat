@@ -2,262 +2,274 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075a63">
 <title>Panduan sholat interaktif</title>
-<meta name="claude:search" content="Aplikasi panduan sholat fardu langkah demi langkah dalam bahasa Indonesia. Pengguna memilih Subuh, Zuhur, Asar, Magrib atau Isya lalu mengikuti setiap gerakan dengan animasi posisi tubuh, bacaan Arab, latin, arti, dan dalil dari Al-Qur'an dan hadis yang tertaut ke quran.com dan sunnah.com. Ada bagian syarat dan rukun sholat, waktu dan jumlah rakaat, hal yang membatalkan, serta kuis. Mirip buku tuntunan sholat bergambar dalam warna pirus dan biru lazuardi.">
+<meta name="claude:search" content="Aplikasi panduan sholat fardu siap pakai dalam bahasa Indonesia. Pengguna memilih Subuh, Zuhur, Asar, Magrib atau Isya lalu mengikuti tiap gerakan lewat figur beranimasi yang bisa digeser, dengan hitungan tasbih, mode sholat layar penuh, bacaan Arab, latin, arti, dan dalil yang tertaut ke quran.com dan sunnah.com. Ada tab bacaan yang bisa dicari, panduan syarat, rukun, waktu dan pembatal sholat, serta kuis. Tampilan aplikasi ponsel bertab bawah berwarna pirus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#08262a);--ink:light-dark(#10282b,#e9f6f5);--mute:light-dark(#4b6466,#a9c6c4);
---tq:light-dark(#0b7480,#1aa3ae);--tqd:#075a63;--lz:light-dark(#173f8a,#7fa6f0);--sf:#f2a516;
---card:light-dark(#eef8f8,#0e3439);--line:light-dark(#cfe6e6,#1d4d52);--fig:light-dark(#173f8a,#cfe0ff);--fig2:light-dark(#0b7480,#5fd0d8)}
+:root{color-scheme:light dark;--arsz:30px;
+--bg:light-dark(#f3fafa,#061f22);--sf2:light-dark(#ffffff,#0c3035);--ink:light-dark(#10282b,#e9f6f5);--mute:light-dark(#4b6466,#a9c6c4);
+--tq:light-dark(#0b7480,#1aa3ae);--tqd:#075a63;--lz:light-dark(#173f8a,#8fb2f5);--sf:#f2a516;
+--card:light-dark(#e3f2f2,#0e3439);--line:light-dark(#cfe6e6,#1d4d52);
+--fig:light-dark(#1d4a9c,#d5e3ff);--far:light-dark(#11336f,#9db4de);--skin:light-dark(#c98d62,#d9a27a);--arch:light-dark(#d5eeee,#0b3a40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
-h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
-p{margin:0 0 .8em}
-.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;font-size:clamp(24px,3vw,32px);line-height:2;text-align:right}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
-button:focus-visible,a:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:800}
+h1{font-size:20px;margin:0}h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:18px}
+p{margin:0 0 .7em}
 a{color:var(--lz)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px;background:var(--card)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 
-/* header */
-header.top{background:var(--tqd);color:#fff;position:relative;overflow:hidden}
-header.top::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 2l8 22 22 8-22 8-8 22-8-22-22-8 22-8z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%23fff'/%3E%3C/svg%3E")}
-header.top .wrap{position:relative;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
-header.top p{max-width:60ch;color:#d9f2f2;margin:0}
-nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+.top{position:sticky;top:0;z-index:20;background:var(--tqd);color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top))}
+.top h1{flex:1}
+.top button{background:rgba(255,255,255,.14);color:#fff;min-width:44px;padding:8px 12px}
+main{max-width:1180px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block;animation:rise .35s ease-out}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sf2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:9px 4px 8px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:600}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--tq)}
+.tabs a.on svg{stroke:var(--tq)}
 
-/* simulator */
-.sim{background:var(--card)}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
-.pick button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:700}
-.pick button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#fff}
-.pick small{font-weight:400;opacity:.8;margin-left:4px}
-.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,36px);align-items:start}
-@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
-.figbox{background:var(--bg);border-radius:20px;padding:14px;position:sticky;top:76px}
-@media(max-width:760px){.figbox{position:static}}
-.figbox svg{width:100%;height:auto;display:block;max-height:46vh}
-.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;color:var(--mute);font-size:15px;margin-top:8px}
-.raks{display:flex;gap:6px}
-.raks span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px;font-weight:800}
-.raks span.on{background:var(--sf);border-color:var(--sf);color:#1a1200}
-.raks span.done{background:var(--tq);border-color:var(--tq);color:#fff}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 0}
-.bar i{display:block;height:100%;background:var(--sf);transition:width .3s}
-.step .no{color:var(--tq);font-weight:800;font-size:15px}
-.step h2{margin-top:2px}
-.read{background:var(--bg);border-radius:16px;padding:16px 18px;margin:12px 0}
-.read .lat{font-style:italic;color:var(--lz);font-weight:600}
-.read .art{color:var(--mute)}
-.dalil{border-left:5px solid var(--sf);background:var(--bg);border-radius:0 16px 16px 0;padding:14px 18px;margin:12px 0}
-.dalil b{display:block;font-size:14px;color:var(--mute);font-weight:600}
-.dalil .src{font-weight:800;color:var(--lz);font-size:15px}
-.tip{font-size:15px;color:var(--mute)}
-.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.fctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fctl button{flex:1 1 140px;font-weight:700}.fctl .go{background:var(--sf);color:#1a1200}.fctl .bk{background:var(--card);color:var(--ink)}
-.fade{opacity:0;transition:opacity .4s}.fade.on{opacity:1}
-.dot{fill:var(--sf);transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
-#gD{opacity:0;transition:opacity .4s .5s}#gD.on{opacity:1}
-@keyframes pulse{50%{transform:scale(1.7);opacity:.45}}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-@keyframes pop{40%{transform:scale(1.06)}}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes glow{50%{box-shadow:0 0 0 8px rgba(242,165,22,.25)}}
-.step>*{animation:rise .45s ease-out both}.step>*:nth-child(2){animation-delay:.05s}.step>*:nth-child(3){animation-delay:.1s}.step>*:nth-child(4){animation-delay:.16s}.step>*:nth-child(5){animation-delay:.22s}.step>*:nth-child(6){animation-delay:.28s}
-.read .ar{animation:rise .6s .2s ease-out both}
-.fctl .go.idle{animation:glow 2s ease-in-out infinite}
-.quiz .just button.ok{animation:pop .4s}.quiz .just button.no{animation:shake .45s}.quiz .just .ex{animation:rise .35s both}
-.score.bump{display:inline-block;animation:pop .4s}
-.raks span{transition:background .3s,transform .3s}.raks span.on{transform:scale(1.12)}
-.box,.rukun li{transition:transform .2s}.box:hover,.rukun li:hover{transform:translateY(-3px)}
-.src a,.ex a,.hsrc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.ctl .go{background:var(--tq);color:#fff;font-weight:800;flex:1 1 160px}
-.ctl .bk{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:700}
-.list{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x mandatory}
-.list button{flex:none;scroll-snap-align:start;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:14px;padding:6px 12px;min-height:40px;border-radius:999px}
-.list button.cur{background:var(--lz);border-color:var(--lz);color:#fff}
-.list button.seen{border-color:var(--tq)}
+/* practice */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chips button{flex:none;background:var(--sf2);border:2px solid var(--line);font-weight:700}
+.chips button small{font-weight:400;opacity:.75;margin-left:4px}
+.chips button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.figcard{background:var(--sf2);border-radius:24px;padding:12px 14px 14px;position:sticky;top:76px;box-shadow:0 1px 0 var(--line)}
+@media(max-width:820px){.figcard{position:static}}
+.figwrap{position:relative;touch-action:pan-y}
+#fig{width:100%;height:auto;display:block;max-height:44vh;cursor:pointer}
+.tag{position:absolute;left:8px;top:8px;background:var(--tq);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px}
+.pips{position:absolute;right:8px;top:8px;display:flex;gap:5px}
+.pips span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:800;background:var(--sf2);transition:background .3s,transform .3s}
+.pips .on{background:var(--sf);border-color:var(--sf);color:#1a1200;transform:scale(1.12)}
+.pips .done{background:var(--tq);border-color:var(--tq);color:#fff}
+.scrub{display:flex;align-items:center;gap:10px;margin-top:4px}
+.scrub label{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--sf);height:44px}
+.fbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.fbtn button{font-weight:700;font-size:14px;padding:8px 6px;display:flex;gap:6px;align-items:center;justify-content:center}
+#play.on{background:var(--sf);color:#1a1200}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--sf);transition:width .35s}
+.pmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:600;margin-top:6px}
+
+.card{background:var(--sf2);border-radius:24px;padding:18px 20px;touch-action:pan-y}
+.card>*{animation:rise .4s ease-out both}.card>*:nth-child(2){animation-delay:.04s}.card>*:nth-child(3){animation-delay:.08s}.card>*:nth-child(4){animation-delay:.12s}.card>*:nth-child(5){animation-delay:.16s}.card>*:nth-child(6){animation-delay:.2s}.card>*:nth-child(7){animation-delay:.24s}
+.card.l>*{animation-name:fromL}.card.r>*{animation-name:fromR}
+.kick{color:var(--tq);font-weight:800;font-size:14px}
+.read{background:var(--card);border-radius:18px;padding:14px 16px;margin:12px 0;position:relative}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;font-size:var(--arsz);line-height:2.05;text-align:right;margin:0 0 6px}
+.lat{font-style:italic;color:var(--lz);font-weight:600}
+.art{color:var(--mute)}
+body.nolat .lat,body.noart .art{display:none}
+body.hafal .read .ar,body.hafal .read .lat,body.hafal .read .art{filter:blur(7px);transition:filter .3s;cursor:pointer}
+body.hafal .read.show .ar,body.hafal .read.show .lat,body.hafal .read.show .art{filter:none}
+.hint{font-size:13px;color:var(--mute)}
+.count{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+.count button{background:var(--tq);color:#fff;font-weight:800;min-width:150px}
+.count .beads{display:flex;gap:6px}
+.count .beads i{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .25s,transform .25s}
+.count .beads i.on{background:var(--sf);transform:scale(1.25)}
+.dalil{border-left:5px solid var(--sf);background:var(--card);border-radius:0 18px 18px 0;padding:12px 16px;margin:12px 0;font-size:15px}
+.dalil b{display:block;font-size:13px;color:var(--mute)}
+.src{font-weight:700;color:var(--lz)}
+.src a,.ex a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.note{font-size:15px;color:var(--mute);background:var(--card);border-radius:14px;padding:10px 14px;margin:10px 0}
+.nav2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-top:14px}
+.nav2 .go{background:var(--tq);color:#fff;font-weight:800}
+.nav2 .go.ready{animation:glow 1.6s ease-in-out infinite}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x mandatory}
+.strip button{flex:none;scroll-snap-align:start;background:var(--sf2);border:2px solid var(--line);font-size:13px;padding:6px 12px;min-height:40px;border-radius:999px}
+.strip button.cur{background:var(--lz);border-color:var(--lz);color:#fff}
+.strip button.seen{border-color:var(--tq)}
+
+/* focus mode */
+body.focus .top,body.focus .tabs,body.focus .chips,body.focus .strip,body.focus .phint{display:none}
+body.focus main{padding-top:max(10px,env(safe-area-inset-top));max-width:none}
+body.focus .figcard{position:static}
+body.focus #fig{max-height:52vh}
+body.focus .exit{display:flex}
+.exit{display:none;position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:30;background:var(--tqd);color:#fff;font-weight:700;gap:6px;align-items:center}
 
 /* figure */
-.rug{fill:light-dark(#b33a3a,#8f2f35)}.rug2{fill:none;stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
-.bd{stroke:var(--fig);stroke-linecap:round;stroke-linejoin:round;fill:none}
-.ar2{stroke:var(--fig2);stroke-linecap:round;stroke-linejoin:round;fill:none}
-.hd{fill:var(--fig)}.cap{fill:var(--sf)}
+.mat{fill:light-dark(#b33a3a,#8f2f35)}.mat2{fill:none;stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
+.fr{stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
+.archf{fill:var(--arch)}.archl{fill:none;stroke:var(--line);stroke-width:2}
+.limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.near{stroke:var(--fig)}.farl{stroke:var(--far)}.hand{stroke:var(--skin)}
+.headc{fill:var(--skin)}.cap{fill:#fff;stroke:var(--line);stroke-width:1}.eye{fill:#1a1a1a}
+.shadow{fill:#000;opacity:.12}
 .arrow{stroke:var(--sf);fill:none;stroke-width:4;stroke-linecap:round}
 .lbl{fill:var(--mute);font:600 11px "Plus Jakarta Sans",sans-serif}
+.fade{opacity:0;transition:opacity .4s}.fade.on{opacity:1}
+.dot{fill:var(--sf);transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
+#body.idle{animation:breathe 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 
-/* grid sections */
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.box{background:var(--card);border-radius:18px;padding:18px 20px}
+/* lists */
+.search{width:100%;font-size:16px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--sf2);min-height:48px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.rcard{background:var(--sf2);border-radius:20px;padding:16px 18px}
+.rcard h3{color:var(--tq);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rcard h3 button{font-size:13px;min-height:36px;padding:6px 12px}
+.sec{margin:0 0 26px}
+.box{background:var(--sf2);border-radius:20px;padding:16px 18px}
 .box h3{color:var(--tq)}
-.box ul,.box ol{margin:0;padding-left:1.2em}
-.box li{margin:.45em 0}
-.box .src{color:var(--lz);font-weight:700;font-size:14px}
-.rakbars{display:grid;gap:10px;margin:16px 0}
-.rk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center}
-.rk b{font-size:17px}
-.rk div{display:flex;gap:6px;flex-wrap:wrap}
-.rk i{display:block;height:34px;width:clamp(28px,7vw,56px);border-radius:8px;background:var(--tq)}
-.rk em{font-style:normal;color:var(--mute);font-size:14px;align-self:center;margin-left:6px}
-.total{font-size:clamp(40px,7vw,72px);font-weight:800;color:var(--sf);line-height:1}
-.times{display:grid;gap:8px}
-.times div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.rukun{counter-reset:r;list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
-.rukun li{counter-increment:r;background:var(--bg);border-radius:12px;padding:10px 12px 10px 48px;position:relative;margin:0!important}
+.box ul,.box ol{margin:0;padding-left:1.2em}.box li{margin:.4em 0}
+.rk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
+.rk div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rk i{display:block;height:30px;width:clamp(26px,6vw,48px);border-radius:8px;background:var(--tq);transform-origin:left;animation:grow .6s ease-out both}
+.rk em{font-style:normal;color:var(--mute);font-size:14px;margin-left:6px}
+.total{font-size:56px;font-weight:800;color:var(--sf);line-height:1}
+.times div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rukun{counter-reset:r;list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.rukun li{counter-increment:r;background:var(--card);border-radius:12px;padding:10px 12px 10px 48px;position:relative;margin:0!important}
 .rukun li::before{content:counter(r);position:absolute;left:10px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--lz);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
 
 /* quiz */
-.quiz{background:var(--lz);color:#fff}
-.quiz .q{background:rgba(255,255,255,.1);border-radius:18px;padding:18px 20px;margin-bottom:14px}
-.quiz .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:10px}
-.quiz .opts button{background:#fff;color:#10282b;text-align:left;font-weight:600}
-.quiz .opts button.ok{background:#3bd08b;color:#04210f}
-.quiz .opts button.no{background:#ff8a8a;color:#2a0505}
-.quiz .ex{margin-top:10px;font-size:15px;color:#dce6ff}
-.score{font-size:clamp(28px,4vw,40px);font-weight:800}
-.quiz .rs{background:var(--sf);color:#1a1200;font-weight:800}
-footer{font-size:14px;color:var(--mute)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.score{font-size:40px;font-weight:800;color:var(--sf);display:inline-block}
+.score.bump{animation:pop .4s}
+.q{background:var(--sf2);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:10px}
+.opts button{text-align:left;font-weight:600;border:2px solid var(--line);background:var(--card)}
+.opts button.ok{background:#3bd08b;border-color:#3bd08b;color:#04210f}
+.opts button.no{background:#ff8a8a;border-color:#ff8a8a;color:#2a0505}
+.just .ok{animation:pop .4s}.just .no{animation:shake .45s}.just .ex{animation:rise .35s both}
+.ex{margin-top:10px;font-size:15px;color:var(--mute)}
+
+/* settings sheet */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);display:none;align-items:end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--sf2);width:min(560px,100%);border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:up .3s ease-out;max-height:90vh;overflow:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row input[type=checkbox]{width:24px;height:24px;accent-color:var(--tq)}
+.row select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
+.row input[type=range]{max-width:180px}
+.sheet .close{width:100%;margin-top:16px;background:var(--tq);color:#fff;font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-24px)}}
+@keyframes fromR{from{opacity:0;transform:translateX(24px)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@keyframes pop{40%{transform:scale(1.08)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(242,165,22,.3)}}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.45}}
+@keyframes breathe{50%{transform:scaleY(1.012)}}
+@keyframes grow{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top band">
- <div class="wrap">
-  <div>
-   <h1>Panduan sholat interaktif</h1>
-   <p>Ikuti sholat fardu gerakan demi gerakan, lengkap dengan bacaan Arab, latin, arti, dan dalilnya dari Al-Qur'an dan hadis.</p>
-  </div>
-  <p class="ar" style="font-size:26px;color:#fff">صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي<br><span class="hsrc" style="font:600 14px 'Plus Jakarta Sans',sans-serif;direction:ltr;display:block;text-align:right;color:#d9f2f2">"Sholatlah kalian sebagaimana kalian melihat aku sholat." HR. Al-Bukhari no. 631</span></p>
- </div>
+<header class="top">
+ <h1>Panduan sholat</h1>
+ <button id="bFocus" aria-label="Mode sholat layar penuh"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <button id="bSet" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
 </header>
-<nav class="scroll" aria-label="Bagian">
- <a href="#praktik">Praktik sholat</a><a href="#waktu">Waktu &amp; rakaat</a><a href="#syarat">Syarat</a><a href="#rukun">Rukun</a><a href="#batal">Pembatal</a><a href="#kuis">Kuis</a>
+<button class="exit" id="bExit"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Keluar</button>
+
+<main>
+ <section class="view" id="v-praktik">
+  <div class="chips" id="pick" role="group" aria-label="Pilih sholat"></div>
+  <div class="stage">
+   <div class="figcard">
+    <div class="figwrap" id="figwrap">
+     <svg id="fig" viewBox="0 0 240 220" role="img" aria-label="Peragaan gerakan sholat"></svg>
+     <span class="tag" id="tag"></span>
+     <div class="pips" id="pips" aria-label="Rakaat"></div>
+    </div>
+    <div class="scrub"><label for="scrub">Geser gerakan</label><input type="range" id="scrub" min="0" max="1000" value="1000"></div>
+    <div class="fbtn">
+     <button id="bMove"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Peragakan</button>
+     <button id="play"><svg class="i" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span>Putar sholat</span></button>
+     <button id="bSlow"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="spd">Normal</span></button>
+    </div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="pmeta"><span id="pname"></span><span id="pcount"></span></div>
+   </div>
+   <article class="card" id="card" aria-live="polite"></article>
+  </div>
+  <div class="strip" id="strip" aria-label="Daftar langkah"></div>
+  <p class="hint phint">Ketuk figur atau tombol Peragakan untuk melihat gerakan, geser penggeser untuk menjalankannya pelan-pelan, dan geser kartu bacaan ke kiri atau kanan untuk pindah langkah. Urutan mengikuti tata cara yang umum diajarkan di Indonesia (mazhab Syafi'i).</p>
+ </section>
+
+ <section class="view" id="v-bacaan">
+  <h2>Bacaan sholat</h2>
+  <input class="search" id="q" type="search" placeholder="Cari bacaan, misalnya rukuk atau tasyahud" aria-label="Cari bacaan">
+  <div class="grid" id="rlist"></div>
+ </section>
+
+ <section class="view" id="v-panduan">
+  <div class="sec grid">
+   <div class="box">
+    <h2>Lima waktu, 17 rakaat</h2>
+    <div id="rakbars"></div>
+    <p><span class="total">17</span> rakaat wajib setiap hari.</p>
+    <div class="dalil"><b>Dalil kewajiban</b>"Sesungguhnya sholat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman." <span class="src">QS. An-Nisa' [4]: 103</span><br>Sholat lima waktu diwajibkan pada peristiwa Isra Mikraj. <span class="src">HR. Al-Bukhari no. 349, Muslim no. 162</span></div>
+   </div>
+   <div class="box">
+    <h3>Batas waktu tiap sholat</h3>
+    <div class="times" id="times"></div>
+    <p class="src" style="margin-top:10px;font-size:14px">Ringkasan dari hadis Abdullah bin 'Amr, HR. Muslim no. 612. Lihat juga QS. Al-Isra' [17]: 78 dan QS. Hud [11]: 114.</p>
+   </div>
+  </div>
+  <div class="sec"><h2>Syarat sebelum sholat</h2><div class="grid" id="syaratbox"></div></div>
+  <div class="sec"><h2>13 rukun sholat</h2>
+   <p>Jika satu rukun ditinggalkan dengan sengaja, sholatnya tidak sah; jika terlupa, rukun itu diulang lalu ditutup dengan sujud sahwi.</p>
+   <div class="box"><ol class="rukun" id="rukunlist"></ol></div>
+   <div class="dalil"><b>Dalil tuma'ninah</b>"...kemudian rukuklah hingga engkau tenang dalam rukuk, kemudian bangkitlah hingga engkau berdiri tegak, kemudian sujudlah hingga engkau tenang dalam sujud..." <span class="src">HR. Al-Bukhari no. 757, Muslim no. 397</span></div>
+  </div>
+  <div class="sec grid">
+   <div><h2>Yang membatalkan sholat</h2><div class="dalil"><b>Dalil larangan berbicara</b>"Sesungguhnya sholat ini tidak pantas ada di dalamnya sedikit pun perkataan manusia. Sholat itu hanyalah tasbih, takbir, dan membaca Al-Qur'an." <span class="src">HR. Muslim no. 537</span></div></div>
+   <div class="box"><ul id="batallist"></ul></div>
+  </div>
+  <p class="hint">Nomor hadis mengikuti penomoran yang umum dipakai dan tertaut ke sunnah.com; ayat tertaut ke quran.com. Untuk pendalaman, tanyakan kepada guru atau ustaz terpercaya.</p>
+ </section>
+
+ <section class="view" id="v-kuis">
+  <div class="qhead"><div><h2>Uji pemahamanmu</h2><span class="score" id="score">0</span> dari <span id="qn"></span></div><button id="reset">Ulangi kuis</button></div>
+  <div id="quiz"></div>
+ </section>
+</main>
+
+<nav class="tabs" aria-label="Menu">
+ <a href="#praktik" data-v="praktik"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11h8M12 15l-3 6M12 15l3 6"/></svg>Praktik</a>
+ <a href="#bacaan" data-v="bacaan"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>Bacaan</a>
+ <a href="#panduan" data-v="panduan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Panduan</a>
+ <a href="#kuis" data-v="kuis"><svg class="i" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V15M12 18.5v.5"/><circle cx="12" cy="12" r="9"/></svg>Kuis</a>
 </nav>
 
-<section class="sim band" id="praktik">
- <div class="wrap">
-  <h2>Pilih sholat, lalu ikuti tiap gerakan</h2>
-  <div class="pick" id="pick" role="group" aria-label="Pilih sholat"></div>
-  <div class="stage">
-   <div class="figbox">
-    <svg id="fig" viewBox="0 0 220 200" role="img" aria-label="Posisi tubuh"></svg>
-    <div class="meta"><span id="pname"></span><div class="raks" id="raks" aria-label="Rakaat"></div></div>
-    <div class="bar"><i id="prog"></i></div>
-    <div class="fctl"><button id="play" class="go idle">Putar otomatis</button><button id="replay" class="bk">Ulangi gerakan</button></div>
-   </div>
-   <article class="step" id="step" aria-live="polite"></article>
-  </div>
-  <div class="list" id="list" aria-label="Daftar langkah"></div>
-  <p class="tip">Gambar memperagakan gerakan tiap langkah secara berulang; titik kuning pada sujud menandai tujuh anggota yang menempel ke lantai. Ketuk gambar untuk mengulang gerakan, atau tekan Putar otomatis untuk menjalankan sholat dari awal sampai salam. Tombol panah kiri dan kanan juga bisa dipakai. Setiap rujukan ayat dan hadis bisa diketuk untuk membuka sumbernya di quran.com dan sunnah.com. Urutan mengikuti tata cara yang umum diajarkan di Indonesia (mazhab Syafi'i); sebagian rincian sunnah berbeda antarmazhab.</p>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sett">
+ <div>
+  <h2 id="sett">Pengaturan</h2>
+  <div class="row"><label for="sAr">Ukuran huruf Arab</label><input type="range" id="sAr" min="22" max="46" value="30"></div>
+  <div class="row"><label for="sLat">Tampilkan latin</label><input type="checkbox" id="sLat" checked></div>
+  <div class="row"><label for="sArt">Tampilkan arti</label><input type="checkbox" id="sArt" checked></div>
+  <div class="row"><label for="sHaf">Mode hafalan (bacaan disamarkan sampai diketuk)</label><input type="checkbox" id="sHaf"></div>
+  <div class="row"><label for="sLoop">Ulangi peragaan gerakan otomatis</label><input type="checkbox" id="sLoop" checked></div>
+  <div class="row"><label for="sSpd">Kecepatan gerakan</label><select id="sSpd"><option value="0.6">Lambat</option><option value="1" selected>Normal</option><option value="1.5">Cepat</option></select></div>
+  <div class="row"><span>Hapus progres dan skor</span><button id="sClr">Hapus</button></div>
+  <button class="close" id="sClose">Selesai</button>
  </div>
-</section>
-
-<section class="band" id="waktu">
- <div class="wrap cols">
-  <div>
-   <h2>Lima waktu, 17 rakaat sehari</h2>
-   <div class="rakbars" id="rakbars"></div>
-   <p><span class="total">17</span> rakaat wajib setiap hari.</p>
-   <div class="dalil"><b>Dalil kewajiban</b>"Sesungguhnya sholat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman." <span class="src">QS. An-Nisa' [4]: 103</span><br>Sholat lima waktu diwajibkan pada peristiwa Isra Mikraj. <span class="src">HR. Al-Bukhari no. 349, Muslim no. 162</span></div>
-  </div>
-  <div class="box">
-   <h3>Batas waktu tiap sholat</h3>
-   <div class="times" id="times"></div>
-   <p class="src" style="margin-top:10px">Ringkasan dari hadis Abdullah bin 'Amr, HR. Muslim no. 612. Lihat juga QS. Al-Isra' [17]: 78 dan QS. Hud [11]: 114.</p>
-  </div>
- </div>
-</section>
-
-<section class="band sim" id="syarat">
- <div class="wrap">
-  <h2>Syarat sebelum sholat</h2>
-  <div class="cols" id="syaratbox"></div>
- </div>
-</section>
-
-<section class="band" id="rukun">
- <div class="wrap">
-  <h2>13 rukun sholat</h2>
-  <p>Rukun adalah bagian inti. Jika satu rukun ditinggalkan dengan sengaja, sholatnya tidak sah; jika terlupa, rukun itu harus diulang lalu ditutup dengan sujud sahwi.</p>
-  <div class="box"><ol class="rukun" id="rukunlist"></ol></div>
-  <div class="dalil"><b>Dalil tuma'ninah (tenang di setiap gerakan)</b>Nabi ﷺ berkata kepada orang yang sholatnya kurang baik: "...kemudian rukuklah hingga engkau tenang dalam rukuk, kemudian bangkitlah hingga engkau berdiri tegak, kemudian sujudlah hingga engkau tenang dalam sujud..." <span class="src">HR. Al-Bukhari no. 757, Muslim no. 397</span></div>
- </div>
-</section>
-
-<section class="band sim" id="batal">
- <div class="wrap cols">
-  <div>
-   <h2>Hal yang membatalkan sholat</h2>
-   <div class="dalil"><b>Dalil larangan berbicara</b>"Sesungguhnya sholat ini tidak pantas ada di dalamnya sedikit pun perkataan manusia. Sholat itu hanyalah tasbih, takbir, dan membaca Al-Qur'an." <span class="src">HR. Muslim no. 537</span></div>
-  </div>
-  <div class="box"><ul id="batallist"></ul></div>
- </div>
-</section>
-
-<section class="band quiz" id="kuis">
- <div class="wrap">
-  <h2>Uji pemahamanmu</h2>
-  <p>Skor: <span class="score" id="score">0</span> dari <span id="qn"></span></p>
-  <div id="quiz"></div>
-  <button class="rs" id="reset">Ulangi kuis</button>
- </div>
-</section>
-
-<footer class="band"><div class="wrap">Nomor hadis mengikuti penomoran yang umum dipakai (Fuad Abdul Baqi untuk Muslim, Fathul Bari untuk Al-Bukhari). Untuk pendalaman, tanyakan kepada guru atau ustaz terpercaya.</div></footer>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 {
-/* ---------- animated figure ---------- */
-const S0={t:[[110,58],[110,112]],l:[[110,112],[110,144],[110,176],[122,178]],a:[[112,64],[113,88],[114,110]],h:[110,38]};
-const SIT={t:[[102,104],[98,156]],l:[[98,160],[144,164],[100,176],[90,176]],a:[[106,110],[124,146],[140,156]],h:[104,84]};
-const K={
-stand:S0,
-takbir:{...S0,a:[[114,64],[132,76],[130,42]]},
-fold:{...S0,a:[[114,64],[116,92],[128,84]]},
-ruku:{t:[[140,106],[86,108]],l:[[86,112],[87,144],[88,176],[100,178]],a:[[134,110],[116,128],[98,146]],h:[156,104]},
-sujud:{t:[[140,158],[96,138]],l:[[96,140],[110,174],[70,176],[64,168]],a:[[138,162],[148,174],[170,176]],h:[156,166]},
-sit:SIT,tasy:SIT};
-const fig=document.getElementById("fig");
-fig.innerHTML=`<rect class="rug" x="24" y="178" width="176" height="10" rx="3"/><rect class="rug2" x="28" y="180" width="168" height="6" rx="2"/>
-<path id="gL" class="bd" stroke-width="18"/><path id="gT" class="bd" stroke-width="23"/><path id="gA" class="ar2" stroke-width="9"/><path id="gF" class="ar2" stroke-width="5"/>
-<circle id="gH" class="hd" r="14"/><path id="gC" class="cap"/>
-<g id="gD">${[[163,178],[170,178],[150,178],[110,178],[66,178]].map(p=>`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join("")}</g>
-<g id="gR" class="fade"><path class="arrow" d="M124 70 q24 -6 30 8"/><path class="arrow" d="M150 70 l4 8 l-9 1"/><text class="lbl" x="150" y="62">kanan</text></g>
-<g id="gLf" class="fade"><path class="arrow" d="M86 70 q-24 -6 -30 8"/><path class="arrow" d="M60 70 l-4 8 l9 1"/><text class="lbl" x="40" y="62">kiri</text></g>
-<text class="lbl" x="196" y="196" text-anchor="end">kiblat →</text>`;
-const cp=o=>JSON.parse(JSON.stringify(o));
-const mix=(a,b,k)=>Array.isArray(a)?a.map((v,i)=>mix(v,b[i],k)):a+(b-a)*k;
-let cur=cp(S0),cf=0,anim=0,lastPose="stand",seqTok=0;
-const pts=p=>"M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L");
-function draw(){
- const g=id=>document.getElementById(id),[hx,hy]=cur.h,hand=cur.a[2];
- g("gT").setAttribute("d",pts(cur.t));g("gL").setAttribute("d",pts(cur.l));g("gA").setAttribute("d",pts(cur.a));
- g("gF").setAttribute("d",`M${hand[0]} ${hand[1]} l${10*cf} ${-8*cf}`);g("gF").style.opacity=cf;
- g("gH").setAttribute("cx",hx);g("gH").setAttribute("cy",hy);
- g("gC").setAttribute("d",`M${hx-12} ${hy-4} a12 12 0 0 1 24 0 z`);
-}
-function pose(name,x,from){
- const to=K[name],f0=cf,f1=name==="tasy"?1:0,start=from?cp(K[from]):cp(cur);
- if(from){cur=start;cf=from==="tasy"?1:0}
- cancelAnimationFrame(anim);lastPose=name;
- document.getElementById("gD").classList.toggle("on",name==="sujud");document.getElementById("gR").classList.toggle("on",x==="R");document.getElementById("gLf").classList.toggle("on",x==="L");
- const D=matchMedia("(prefers-reduced-motion: reduce)").matches?0:750,t0=performance.now(),fs=cf;
- const tick=now=>{const k=D?Math.min(1,(now-t0)/D):1,e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
-  cur=mix(start,to,e);cf=fs+(f1-fs)*e;draw();if(k<1)anim=requestAnimationFrame(tick)};
- anim=requestAnimationFrame(tick);
- const tok=++seqTok;setTimeout(()=>{if(tok===seqTok){cancelAnimationFrame(anim);cur=cp(to);cf=f1;draw()}},D+150);
-}
-draw();
-
-/* ---------- step templates ---------- */
 const T={
 niat:{n:"Niat",pose:"stand",ar:"",lat:"",art:"",how:"Berdiri tegak menghadap kiblat. Niat cukup di dalam hati: menyengaja sholat {P} {R} rakaat karena Allah. Pandangan ke tempat sujud.",d:"\"Sesungguhnya setiap amal tergantung pada niatnya, dan setiap orang mendapatkan sesuai apa yang ia niatkan.\"",s:"HR. Al-Bukhari no. 1, Muslim no. 1907"},
 takbir:{n:"Takbiratul ihram",pose:"takbir",ar:"اللَّهُ أَكْبَرُ",lat:"Allāhu akbar",art:"Allah Mahabesar",how:"Angkat kedua tangan sejajar bahu atau telinga, telapak menghadap kiblat, sambil mengucapkan takbir.",d:"\"Kunci sholat adalah bersuci, pembukanya (yang mengharamkan hal di luar sholat) adalah takbir, dan penutupnya adalah salam.\" Ibnu Umar juga meriwayatkan Nabi ﷺ mengangkat kedua tangan sejajar bahu ketika memulai sholat.",s:"HR. Abu Dawud no. 61, At-Tirmidzi no. 3; HR. Al-Bukhari no. 735, Muslim no. 390"},
@@ -293,65 +305,7 @@ function build(p){
  return seq;
 }
 
-/* ---------- state ---------- */
-let st={p:0,i:0,seen:{},quiz:{}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let seq=[];
-
-function render(){
- const p=PR[st.p];seq=build(p);
- if(st.i>=seq.length)st.i=0;
- const cur=seq[st.i],t=T[cur.t];
- st.seen[p.k+st.i]=1;
- $("pick").innerHTML=PR.map((x,j)=>`<button aria-pressed="${j===st.p}" data-p="${j}">${x.n}<small>${x.r} rakaat</small></button>`).join("");
- let prevPose=t.pose;for(let j=st.i-1;j>=0;j--){const q=T[seq[j].t].pose;if(q!==t.pose){prevPose=q;break}}fig.dataset.prev=prevPose;pose(t.pose,t.x,prevPose!==t.pose?prevPose:null);loop();
- $("pname").textContent=`${p.n} · langkah ${st.i+1} dari ${seq.length}`;
- $("raks").innerHTML=Array.from({length:p.r},(_,j)=>`<span class="${j+1===cur.r?'on':j+1<cur.r?'done':''}">${j+1}</span>`).join("");
- $("prog").style.width=((st.i+1)/seq.length*100)+"%";
- const fill=s=>s.replace("{P}",p.n).replace("{R}",p.r).replace("{N}",cur.r);
- let note="";
- if(p.k==="subuh"&&cur.t==="itidal"&&cur.r===2)note=`<p class="tip"><b>Catatan:</b> dalam mazhab Syafi'i, pada i'tidal rakaat kedua sholat Subuh disunnahkan membaca doa qunut sebelum sujud.</p>`;
- if(cur.t==="fatihah"&&cur.r>=3)note=`<p class="tip">Pada rakaat ke-3 dan ke-4 cukup membaca Al-Fatihah tanpa surah.</p>`;
- if(p.k==="subuh"&&cur.t==="tasyakhir")note=`<p class="tip">Sholat Subuh hanya punya satu tasyahud, jadi duduknya iftirasy.</p>`;
- $("step").innerHTML=`<div class="no">Rakaat ${cur.r} · ${t.ar?'Gerakan dan bacaan':'Persiapan'}</div><h2>${t.n}</h2><p>${fill(t.how)}</p>`+
-  (t.ar?`<div class="read"><p class="ar" lang="ar">${t.ar}</p><p class="lat">${t.lat}</p><p class="art">${t.art}</p></div>`:"")+
-  note+`<div class="dalil"><b>Dalil</b>${t.d} <span class="src">${t.s}</span></div>`+
-  `<div class="ctl"><button class="bk" id="prev" ${st.i===0?'disabled':''}>Sebelumnya</button><button class="go" id="next">${st.i===seq.length-1?'Mulai lagi':'Langkah berikutnya'}</button></div>`;
- $("list").innerHTML=seq.map((s,j)=>`<button data-i="${j}" class="${j===st.i?'cur':st.seen[p.k+j]?'seen':''}">${j+1}. ${T[s.t].n}${s.t==='fatihah'||s.t==='ruku'?' (R'+s.r+')':''}</button>`).join("");
- linkAll();
- const c=$("list").querySelector(".cur");if(c)$("list").scrollTo({left:c.offsetLeft-$("list").offsetLeft-40,behavior:"smooth"});
-}
-function go(d){st.i=Math.max(0,Math.min(seq.length-1,st.i+d));render()}
-$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stopPlay();st.p=+b.dataset.p;st.i=0;render()}});
-$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.i=+b.dataset.i;render()}});
-$("step").addEventListener("click",e=>{if(e.target.id==="next"){st.i===seq.length-1?(st.i=0,render()):go(1)}if(e.target.id==="prev")go(-1)});
-addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
-
-let timer=0,lp=0;
-function loop(){clearInterval(lp);if(matchMedia("(prefers-reduced-motion: reduce)").matches||fig.dataset.prev===T[seq[st.i].t].pose)return;
- lp=setInterval(()=>{if(document.hidden)return;$("replay").click()},2600)}
-function stopPlay(){clearInterval(timer);timer=0;$("play").textContent="Putar otomatis";$("play").classList.add("idle")}
-$("play").addEventListener("click",()=>{if(timer)return stopPlay();$("play").textContent="Jeda";$("play").classList.remove("idle");if(st.i===seq.length-1){st.i=0;render()}
- timer=setInterval(()=>{if(st.i>=seq.length-1)return stopPlay();go(1)},3200)});
-$("replay").addEventListener("click",()=>{const t=T[seq[st.i].t];pose(t.pose,t.x,fig.dataset.prev||"stand")});
-fig.addEventListener("click",()=>$("replay").click());
-
-/* ---------- links to sources ---------- */
-const A=(u,m)=>`<a href="${u}" target="_blank" rel="noopener">${m}</a>`;
-function lk(el){if(el.dataset.lk)return;el.dataset.lk=1;el.innerHTML=el.innerHTML
- .replace(/Al-Bukhari no\. (\d+)/g,(m,n)=>A("https://sunnah.com/bukhari:"+n,m))
- .replace(/Muslim no\. (\d+)/g,(m,n)=>A("https://sunnah.com/muslim:"+n,m))
- .replace(/Abu Dawud no\. (\d+)/g,(m,n)=>A("https://sunnah.com/abudawud:"+n,m))
- .replace(/At-Tirmidzi no\. (\d+)/g,(m,n)=>A("https://sunnah.com/tirmidhi:"+n,m))
- .replace(/QS\. [A-Za-z'\- ]+ \[(\d+)\]: (\d+)/g,(m,a,b)=>A(`https://quran.com/${a}/${b}`,m))}
-const linkAll=()=>document.querySelectorAll(".src,.ex,.hsrc").forEach(lk);
-
-/* ---------- static sections ---------- */
 const TM=[["Subuh","Sejak terbit fajar sadik hingga matahari terbit."],["Zuhur","Sejak matahari tergelincir dari tengah langit hingga masuk waktu Asar."],["Asar","Hingga matahari menguning (waktu darurat sampai terbenam)."],["Magrib","Sejak matahari terbenam hingga hilangnya mega merah."],["Isya","Hingga pertengahan malam (waktu darurat sampai fajar)."]];
-$("times").innerHTML=TM.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
-$("rakbars").innerHTML=PR.map(p=>`<div class="rk"><b>${p.n}</b><div>${"<i></i>".repeat(p.r)}<em>${p.r} rakaat</em></div></div>`).join("");
-
 const SY=[
 ["Syarat wajib",["Beragama Islam","Balig (dewasa)","Berakal sehat","Suci dari haid dan nifas bagi perempuan"],"Anak diperintahkan sholat sejak usia 7 tahun sebagai latihan. HR. Abu Dawud no. 495"],
 ["Suci dari hadas",["Hadas kecil dihilangkan dengan wudu","Hadas besar dihilangkan dengan mandi wajib","Jika tidak ada air atau sakit, boleh tayamum"],"QS. Al-Ma'idah [5]: 6 · \"Allah tidak menerima sholat salah seorang dari kalian jika ia berhadas hingga ia berwudu.\" HR. Al-Bukhari no. 6954, Muslim no. 225"],
@@ -359,15 +313,8 @@ const SY=[
 ["Menutup aurat",["Laki-laki: antara pusar dan lutut","Perempuan: seluruh tubuh kecuali wajah dan telapak tangan"],"\"Wahai anak cucu Adam, pakailah pakaianmu yang bagus pada setiap (memasuki) masjid.\" QS. Al-A'raf [7]: 31"],
 ["Menghadap kiblat",["Menghadap Ka'bah di Masjidil Haram","Bila ragu, berijtihad mencari arah terbaik"],"\"Maka hadapkanlah wajahmu ke arah Masjidil Haram.\" QS. Al-Baqarah [2]: 144"],
 ["Masuk waktu",["Sholat sebelum waktunya tidak sah","Yakin atau dugaan kuat bahwa waktu sudah masuk"],"QS. An-Nisa' [4]: 103"]];
-$("syaratbox").innerHTML=SY.map(s=>`<div class="box"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join("")}</ul><p class="src" style="margin-top:10px">${s[2]}</p></div>`).join("");
-
 const RK=["Niat","Berdiri bagi yang mampu (sholat fardu)","Takbiratul ihram","Membaca Al-Fatihah di setiap rakaat","Rukuk dengan tuma'ninah","I'tidal dengan tuma'ninah","Sujud dua kali dengan tuma'ninah","Duduk di antara dua sujud dengan tuma'ninah","Duduk tasyahud akhir","Membaca tasyahud akhir","Membaca shalawat atas Nabi setelah tasyahud akhir","Salam yang pertama","Tertib (berurutan)"];
-$("rukunlist").innerHTML=RK.map(x=>`<li>${x}</li>`).join("");
-
 const BT=["Berhadas, misalnya buang angin","Terkena najis yang tidak dimaafkan dan tidak segera dibuang","Berbicara dengan sengaja di luar bacaan sholat","Makan atau minum","Banyak bergerak di luar gerakan sholat tanpa keperluan","Tertawa terbahak-bahak","Terbuka aurat dan tidak segera ditutup","Berpaling dari kiblat dengan dada","Meninggalkan rukun atau syarat dengan sengaja","Murtad atau berniat keluar dari sholat"];
-$("batallist").innerHTML=BT.map(x=>`<li>${x}</li>`).join("");
-
-/* ---------- quiz ---------- */
 const QZ=[
 ["Berapa jumlah rakaat sholat Magrib?",["2","3","4"],1,"Magrib 3 rakaat, dengan tasyahud awal setelah rakaat kedua."],
 ["Apa yang wajib dibaca di setiap rakaat?",["Doa iftitah","Surah Al-Ikhlas","Al-Fatihah"],2,"\"Tidak ada sholat bagi orang yang tidak membaca Al-Fatihah.\" HR. Al-Bukhari no. 756, Muslim no. 394."],
@@ -378,20 +325,217 @@ const QZ=[
 ["Apa makna tuma'ninah?",["Membaca dengan suara keras","Tenang sejenak di setiap gerakan","Mengangkat tangan saat takbir"],1,"\"...rukuklah hingga engkau tenang dalam rukuk...\" HR. Al-Bukhari no. 757, Muslim no. 397."],
 ["Sholat Subuh memiliki berapa tasyahud?",["Satu","Dua","Tiga"],0,"Subuh hanya 2 rakaat, jadi hanya ada tasyahud akhir."]
 ];
-function rq(){
- let sc=0;
+
+
+/* ---------- rig ---------- */
+const L={t:46,n:5,r:12,u:27,f:24,th:36,s:34,ft:13};
+const D2R=Math.PI/180,dir=a=>[Math.sin(a*D2R),Math.cos(a*D2R)];
+const add=(p,a,l)=>{const d=dir(a);return[p[0]+d[0]*l,p[1]+d[1]*l]};
+// [hx,hy,T,hO,U,F,Th,S,Ft,finger]
+const KP={
+stand:[110,124,180,0,4,4,0,0,90,0],
+takbir:[110,124,180,0,62,170,0,0,90,0],
+fold:[110,124,180,-4,-15,125,0,0,90,0],
+ruku:[96,124,92,4,-46,-48,0,0,90,0],
+kneel:[100,157,132,20,10,12,80,-10,90,0],
+sujud:[96,154,62,5,100,-20,20,-90,-70,0],
+sit:[96,189,178,-4,15,66,88,-92,-100,0],
+tasy:[96,189,178,-4,15,66,88,-92,-100,1],
+salR:[96,189,178,-4,15,66,88,-92,-100,0],
+salL:[96,189,178,-4,15,66,88,-92,-100,0]};
+const KF={niat:["stand"],takbir:["stand","takbir"],iftitah:["takbir","fold"],fatihah:["fold"],surah:["fold"],ruku:["fold","takbir","ruku"],itidal:["ruku","takbir","stand"],sujud:["stand","kneel","sujud"],duduk:["sujud","sit"],sujud2:["sit","sujud"],bangkit:["sujud","kneel","stand","fold"],tasyawal:["sujud","sit","tasy"],tasyakhir:["sujud","sit","tasy"],shalawat:["tasy"],doa:["tasy"],salamR:["tasy","salR"],salamL:["salR","salL"]};
+const REP={ruku:3,sujud:3,sujud2:3};
+
+const fig=document.getElementById("fig");
+const lm=(id,c,w)=>`<path id="${id}" class="limb ${c}" stroke-width="${w}"/>`;
+fig.innerHTML=`<path class="archf" d="M50 196V86a70 70 0 0 1 140 0v110z"/><path class="archl" d="M62 196V90a58 58 0 0 1 116 0v106"/>
+<ellipse class="shadow" id="shd" cx="110" cy="198" rx="40" ry="4"/>
+<rect class="mat" x="22" y="196" width="196" height="10" rx="3"/><rect class="mat2" x="26" y="198" width="188" height="6" rx="2"/>
+${Array.from({length:10},(_,i)=>`<path class="fr" d="M${24+i*21} 206v6"/>`).join("")}
+<g id="body">${lm("aF","farl",8)}${lm("lF","farl",11)}${lm("tO","near",24)}${lm("lN","near",11)}
+<g id="hd"><circle class="headc" r="${L.r}"/><path class="cap" d="M-11 -4a11 11 0 0 1 22 0z"/><circle class="eye" cx="7" cy="-1" r="1.6"/></g>
+${lm("aN","near",8)}${lm("hN","hand",7)}${lm("fg","hand",4)}</g>
+<g id="dots" class="fade">${[[160,196],[164,196],[112,196],[64,196],[70,196]].map(p=>`<circle class="dot" cx="${p[0]}" cy="${p[1]-2}" r="3.6"/>`).join("")}</g>
+<g id="gR" class="fade"><path class="arrow" d="M118 112q22-8 30 6"/><path class="arrow" d="M144 110l4 8-9 1"/><text class="lbl" x="140" y="102">kanan</text></g>
+<g id="gL" class="fade"><path class="arrow" d="M88 112q-22-8-30 6"/><path class="arrow" d="M62 110l-4 8 9 1"/><text class="lbl" x="36" y="102">kiri</text></g>
+<text class="lbl" x="214" y="218" text-anchor="end">arah kiblat →</text>`;
+const G=id=>document.getElementById(id);
+const pl=(...p)=>"M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L");
+function drawPose(v){
+ const [hx,hy,T,hO,U,F,Th,S,Ft,fg]=v,hip=[hx,hy];
+ const sh=add(hip,T,L.t),hc=add(sh,T+hO,L.n+L.r),ash=add(hip,T,L.t-5);
+ const el=add(ash,U,L.u),wr=add(el,F,L.f),hd=add(wr,F,6);
+ const kn=add(hip,Th,L.th),an=add(kn,S,L.s),to=add(an,Ft,L.ft);
+ const o=[-4,-1];const off=p=>[p[0]+o[0],p[1]+o[1]];
+ G("tO").setAttribute("d",pl(hip,sh));
+ G("lN").setAttribute("d",pl(hip,kn,an,to));G("lF").setAttribute("d",pl(off(hip),off(kn),off(an),off(to)));
+ G("aN").setAttribute("d",pl(ash,el,wr));G("aF").setAttribute("d",pl(off(ash),off(el),off(wr),off(hd)));
+ G("hN").setAttribute("d",pl(wr,hd));
+ const ft=add(wr,F+(F>90?-60:60),7*fg);G("fg").setAttribute("d",pl(wr,ft));G("fg").style.opacity=fg;
+ G("hd").setAttribute("transform",`translate(${hc[0].toFixed(1)} ${hc[1].toFixed(1)}) rotate(${(180-(T+hO)).toFixed(1)})`);
+ const xs=[hip[0],sh[0],kn[0],an[0],to[0],hc[0]],mn=Math.min(...xs),mx=Math.max(...xs);
+ G("shd").setAttribute("cx",((mn+mx)/2).toFixed(1));G("shd").setAttribute("rx",((mx-mn)/2+18).toFixed(1));
+}
+
+/* ---------- motion ---------- */
+let kf=["stand"],prog=1,anim=0,loopT=0,speed=1,perfTok=0;
+const ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+function at(p){
+ if(kf.length<2)return KP[kf[0]];
+ const n=kf.length-1,x=Math.min(n-1e-9,p*n),i=Math.floor(x),k=ease(x-i),a=KP[kf[i]],b=KP[kf[i+1]];
+ return a.map((v,j)=>v+(b[j]-v)*k);
+}
+function show(p){prog=p;drawPose(at(p));G("scrub").value=Math.round(p*1000);const last=kf[kf.length-1];
+ G("dots").classList.toggle("on",last==="sujud"&&p>.97);G("gR").classList.toggle("on",last==="salR"&&p>.6);G("gL").classList.toggle("on",last==="salL"&&p>.6);
+ G("body").classList.toggle("idle",p>=1)}
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+function perform(){
+ cancelAnimationFrame(anim);clearTimeout(loopT);
+ if(kf.length<2||RM.matches){show(1);return}
+ const dur=650*(kf.length-1)/speed,t0=performance.now();show(0);
+ const tick=now=>{if(prog>=1&&now-t0>dur)return;const k=Math.min(1,(now-t0)/dur);show(k);if(k<1)anim=requestAnimationFrame(tick);else{perfTok++;if(set.loop&&!auto)loopT=setTimeout(perform,1800)}};
+ anim=requestAnimationFrame(tick);
+ const tk=++perfTok;setTimeout(()=>{if(tk===perfTok&&prog<1){cancelAnimationFrame(anim);show(1);if(set.loop&&!auto)loopT=setTimeout(perform,1800)}},dur+250);
+}
+
+/* ---------- state ---------- */
+const $=G;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={p:0,i:0,seen:{},quiz:{},set:{ar:30,lat:true,art:true,haf:false,loop:true,spd:1},cnt:0};
+let set=st.set,seq=[],auto=0,dirn="";
+function save(){try{localStorage.setItem("panduan-sholat-v2",JSON.stringify(st))}catch(e){}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
+
+/* ---------- source links ---------- */
+const A=(u,m)=>`<a href="${u}" target="_blank" rel="noopener">${m}</a>`;
+const link=h=>h.replace(/Al-Bukhari no\. (\d+)/g,(m,n)=>A("https://sunnah.com/bukhari:"+n,m))
+ .replace(/Muslim no\. (\d+)/g,(m,n)=>A("https://sunnah.com/muslim:"+n,m))
+ .replace(/Abu Dawud no\. (\d+)/g,(m,n)=>A("https://sunnah.com/abudawud:"+n,m))
+ .replace(/At-Tirmidzi no\. (\d+)/g,(m,n)=>A("https://sunnah.com/tirmidhi:"+n,m))
+ .replace(/QS\. [A-Za-z'\- ]+ \[(\d+)\]: (\d+)/g,(m,a,b)=>A(`https://quran.com/${a}/${b}`,m));
+const linkAll=r=>r.querySelectorAll(".src:not([data-lk]),.ex:not([data-lk])").forEach(e=>{e.dataset.lk=1;e.innerHTML=link(e.innerHTML)});
+
+/* ---------- practice ---------- */
+function reading(t){return t.ar?`<div class="read"><p class="ar" lang="ar">${t.ar}</p><p class="lat">${t.lat}</p><p class="art">${t.art}</p></div>`:""}
+function render(move=true){
+ const p=PR[st.p];seq=build(p);if(st.i>=seq.length)st.i=0;
+ const cur=seq[st.i],t=T[cur.t];st.seen[p.k+st.i]=1;
+ $("pick").innerHTML=PR.map((x,j)=>`<button aria-pressed="${j===st.p}" data-p="${j}">${x.n}<small>${x.r} rakaat</small></button>`).join("");
+ $("pips").innerHTML=Array.from({length:p.r},(_,j)=>`<span class="${j+1===cur.r?'on':j+1<cur.r?'done':''}">${j+1}</span>`).join("");
+ $("tag").textContent=t.n;
+ $("prog").style.width=((st.i+1)/seq.length*100)+"%";
+ $("pname").textContent=`${p.n} · rakaat ${cur.r}`;$("pcount").textContent=`langkah ${st.i+1} dari ${seq.length}`;
+ const fill=s=>s.replace("{P}",p.n).replace("{R}",p.r).replace("{N}",cur.r);
+ let note="";
+ if(p.k==="subuh"&&cur.t==="itidal"&&cur.r===2)note="Dalam mazhab Syafi'i, pada i'tidal rakaat kedua sholat Subuh disunnahkan membaca doa qunut sebelum sujud.";
+ if(cur.t==="fatihah"&&cur.r>=3)note="Pada rakaat ke-3 dan ke-4 cukup membaca Al-Fatihah tanpa surah.";
+ if(p.k==="subuh"&&cur.t==="tasyakhir")note="Sholat Subuh hanya punya satu tasyahud, jadi duduknya iftirasy.";
+ const rep=REP[cur.t];if(!rep)st.cnt=0;
+ const last=st.i===seq.length-1;
+ const c=$("card");c.className="card "+dirn;
+ c.innerHTML=`<div class="kick">Rakaat ${cur.r} · langkah ${st.i+1}</div><h2>${t.n}</h2><p>${fill(t.how)}</p>${reading(t)}`+
+  (rep?`<div class="count"><button id="cnt">Ketuk tiap bacaan</button><div class="beads">${Array.from({length:rep},(_,j)=>`<i class="${j<st.cnt?'on':''}"></i>`).join("")}</div><span class="hint" id="cntl">${st.cnt}/${rep}</span></div>`:"")+
+  (note?`<p class="note">${note}</p>`:"")+
+  `<div class="dalil"><b>Dalil</b>${t.d} <span class="src">${t.s}</span></div>`+
+  `<div class="nav2"><button id="prev" ${st.i===0?'disabled':''}>Sebelumnya</button><button class="go${rep&&st.cnt>=rep?' ready':''}" id="next">${last?'Selesai, mulai lagi':'Langkah berikutnya'}</button></div>`;
+ $("strip").innerHTML=seq.map((s,j)=>`<button data-i="${j}" class="${j===st.i?'cur':st.seen[p.k+j]?'seen':''}">${j+1}. ${T[s.t].n}${s.t==='fatihah'||s.t==='ruku'?' (R'+s.r+')':''}</button>`).join("");
+ const cb=$("strip").querySelector(".cur");if(cb)$("strip").scrollTo({left:cb.offsetLeft-$("strip").offsetLeft-40,behavior:"smooth"});
+ linkAll(c);
+ kf=KF[cur.t]||["stand"];if(move)perform();else show(1);
+ save();
+}
+function go(d){const n=Math.max(0,Math.min(seq.length-1,st.i+d));if(n===st.i)return;dirn=d>0?"r":"l";st.i=n;st.cnt=0;render();dirn=""}
+$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stopAuto();st.p=+b.dataset.p;st.i=0;st.cnt=0;render();toast("Sholat "+PR[st.p].n+" dipilih")});
+$("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b){dirn=+b.dataset.i>st.i?"r":"l";st.i=+b.dataset.i;st.cnt=0;render();dirn=""}});
+$("card").addEventListener("click",e=>{
+ const id=e.target.closest("button")?.id;
+ if(id==="next"){if(st.i===seq.length-1){st.i=0;render();toast("Sholat selesai. Mulai lagi dari awal")}else go(1)}
+ if(id==="prev")go(-1);
+ if(id==="cnt"){const rep=REP[seq[st.i].t];st.cnt=Math.min(rep,st.cnt+1);
+  $("card").querySelectorAll(".beads i").forEach((b,j)=>b.classList.toggle("on",j<st.cnt));$("cntl").textContent=st.cnt+"/"+rep;
+  if(st.cnt>=rep){$("next").classList.add("ready");toast("Bacaan lengkap, lanjutkan")}save()}
+ const r=e.target.closest(".read");if(r&&set.haf)r.classList.toggle("show");
+});
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select"))return;if(location.hash&&location.hash!=="#praktik")return;
+ if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key===" "){e.preventDefault();perform()}if(e.key==="Escape")focusMode(false)});
+let sx=null,sy=0;
+$("card").addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"){sx=e.clientX;sy=e.clientY}});
+$("card").addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});
+$("fig").addEventListener("click",perform);
+$("bMove").addEventListener("click",perform);
+$("scrub").addEventListener("input",e=>{cancelAnimationFrame(anim);clearTimeout(loopT);show(+e.target.value/1000)});
+const SP=[[0.6,"Lambat"],[1,"Normal"],[1.5,"Cepat"]];
+function applySpeed(){speed=+set.spd||1;$("spd").textContent=(SP.find(x=>x[0]===speed)||SP[1])[1];$("sSpd").value=String(speed)}
+$("bSlow").addEventListener("click",()=>{const i=SP.findIndex(x=>x[0]===speed);set.spd=SP[(i+1)%3][0];applySpeed();save();perform()});
+function stopAuto(){clearTimeout(auto);auto=0;$("play").classList.remove("on");$("play").querySelector("span").textContent="Putar sholat"}
+function autoStep(){if(st.i>=seq.length-1){stopAuto();toast("Sholat selesai");return}go(1);auto=setTimeout(autoStep,650*(kf.length-1)/speed+2400)}
+$("play").addEventListener("click",()=>{if(auto)return stopAuto();$("play").classList.add("on");$("play").querySelector("span").textContent="Jeda";
+ if(st.i===seq.length-1){st.i=0;render()}auto=setTimeout(autoStep,650*(kf.length-1)/speed+2400)});
+function focusMode(on){document.body.classList.toggle("focus",on);if(on){location.hash="praktik";document.documentElement.requestFullscreen?.().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}
+$("bFocus").addEventListener("click",()=>{focusMode(true);toast("Mode sholat: geser kartu untuk pindah langkah")});
+$("bExit").addEventListener("click",()=>focusMode(false));
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("focus")});
+
+/* ---------- views ---------- */
+const VIEWS=["praktik","bacaan","panduan","kuis"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"praktik";
+ VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+ document.querySelectorAll(".tabs a").forEach(a=>{a.classList.toggle("on",a.dataset.v===v);a.setAttribute("aria-current",a.dataset.v===v?"page":"false")});
+ if(v!=="praktik"){stopAuto();cancelAnimationFrame(anim);clearTimeout(loopT)}else perform();
+ scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---------- readings list ---------- */
+const RL=Object.entries(T).filter(([k,t])=>t.ar&&!["tasyakhir","salamL","sujud2","bangkit"].includes(k));
+function rlist(){const q=$("q").value.trim().toLowerCase();
+ const rows=RL.filter(([k,t])=>!q||(t.n+" "+t.lat+" "+t.art).toLowerCase().includes(q));
+ $("rlist").innerHTML=rows.length?rows.map(([k,t])=>`<div class="rcard"><h3>${t.n}<button data-k="${k}">Lihat gerakan</button></h3>${reading(t)}<p class="src" style="font-size:14px">${t.s}</p></div>`).join(""):`<p class="hint">Tidak ada bacaan yang cocok.</p>`;
+ linkAll($("rlist"))}
+$("q").addEventListener("input",rlist);
+$("rlist").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){const j=seq.findIndex(s=>s.t===b.dataset.k);if(j>=0){st.i=j;st.cnt=0}location.hash="praktik";render()}
+ const r=e.target.closest(".read");if(r&&set.haf)r.classList.toggle("show")});
+
+/* ---------- guide ---------- */
+$("times").innerHTML=TM.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+$("rakbars").innerHTML=PR.map((p,j)=>`<div class="rk"><b>${p.n}</b><div>${Array.from({length:p.r},(_,i)=>`<i style="animation-delay:${(j*4+i)*.05}s"></i>`).join("")}<em>${p.r} rakaat</em></div></div>`).join("");
+$("syaratbox").innerHTML=SY.map(s=>`<div class="box"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join("")}</ul><p class="src" style="margin-top:10px;font-size:14px">${s[2]}</p></div>`).join("");
+$("rukunlist").innerHTML=RK.map(x=>`<li>${x}</li>`).join("");
+$("batallist").innerHTML=BT.map(x=>`<li>${x}</li>`).join("");
+linkAll($("v-panduan"));
+
+/* ---------- quiz ---------- */
+function rq(){let sc=0;
  $("quiz").innerHTML=QZ.map((q,i)=>{const a=st.quiz[i];if(a===q[2])sc++;
   return `<div class="q"><b>${i+1}. ${esc(q[0])}</b><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" ${a!=null?'disabled':''} class="${a!=null?(j===q[2]?'ok':j===a?'no':''):''}">${esc(o)}</button>`).join("")}</div>${a!=null?`<div class="ex">${a===q[2]?'Benar.':'Belum tepat.'} ${esc(q[3])}</div>`:''}</div>`}).join("");
- $("score").textContent=sc;$("qn").textContent=QZ.length;linkAll();
-}
-$("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;st.quiz[b.dataset.q]=+b.dataset.o;rq();const q=$("quiz").children[b.dataset.q];q.classList.add("just");$("score").classList.remove("bump");void $("score").offsetWidth;$("score").classList.add("bump")});
-$("reset").addEventListener("click",()=>{st.quiz={};rq()});
+ $("score").textContent=sc;$("qn").textContent=QZ.length;linkAll($("quiz"));return sc}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;st.quiz[b.dataset.q]=+b.dataset.o;const sc=rq();
+ $("quiz").children[b.dataset.q].classList.add("just");const s=$("score");s.classList.remove("bump");void s.offsetWidth;s.classList.add("bump");
+ if(Object.keys(st.quiz).length===QZ.length)toast(`Skor akhir ${sc} dari ${QZ.length}`);save()});
+$("reset").addEventListener("click",()=>{st.quiz={};rq();save()});
 
-/* ---------- boot with state kept across reloads ---------- */
-function start(d){if(d&&typeof d.p==="number")st=Object.assign(st,d);render();rq();linkAll()}
+/* ---------- settings ---------- */
+function applySet(){document.documentElement.style.setProperty("--arsz",set.ar+"px");
+ document.body.classList.toggle("nolat",!set.lat);document.body.classList.toggle("noart",!set.art);document.body.classList.toggle("hafal",!!set.haf);
+ $("sAr").value=set.ar;$("sLat").checked=set.lat;$("sArt").checked=set.art;$("sHaf").checked=!!set.haf;$("sLoop").checked=set.loop;applySpeed()}
+$("bSet").addEventListener("click",()=>{$("sheet").classList.add("on");$("sClose").focus()});
+const closeSheet=()=>$("sheet").classList.remove("on");
+$("sClose").addEventListener("click",closeSheet);
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+$("sAr").addEventListener("input",e=>{set.ar=+e.target.value;applySet();save()});
+[["sLat","lat"],["sArt","art"],["sHaf","haf"],["sLoop","loop"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{set[k]=e.target.checked;applySet();save();if(k==="loop")perform()}));
+$("sSpd").addEventListener("change",e=>{set.spd=+e.target.value;applySpeed();save()});
+$("sClr").addEventListener("click",()=>{st.seen={};st.quiz={};st.i=0;st.cnt=0;rq();render();save();toast("Progres dihapus")});
+
+/* ---------- boot ---------- */
+function start(d){
+ let saved=null;try{saved=JSON.parse(localStorage.getItem("panduan-sholat-v2")||"null")}catch(e){}
+ const src=d&&typeof d.p==="number"?d:saved;
+ if(src&&typeof src.p==="number"){st=Object.assign(st,src);st.set=Object.assign({ar:30,lat:true,art:true,haf:false,loop:true,spd:1},src.set||{})}
+ set=st.set;applySet();rq();rlist();render(false);route();
+}
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-addEventListener("claude:export",e=>e.detail?.setRows?.("#list",seq.map((s,j)=>({Langkah:j+1,Rakaat:s.r,Nama:T[s.t].n,Latin:T[s.t].lat,Arti:T[s.t].art,Dalil:T[s.t].s}))));
+addEventListener("claude:export",e=>e.detail?.setRows?.("#strip",seq.map((s,j)=>({Langkah:j+1,Rakaat:s.r,Nama:T[s.t].n,Arab:T[s.t].ar,Latin:T[s.t].lat,Arti:T[s.t].art,Dalil:T[s.t].s}))));
 }
 </script>
 </body>

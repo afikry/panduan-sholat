@@ -5,7 +5,8 @@ Aplikasi web satu halaman untuk belajar sholat fardu langkah demi langkah, dalam
 ## Fitur
 
 - Simulator sholat Subuh, Zuhur, Asar, Magrib, dan Isya dari niat sampai salam, dengan penanda rakaat.
-- Animasi posisi tubuh di setiap gerakan, putar otomatis, dan penanda tujuh anggota sujud.
+- Figur beranimasi dengan rangka sendi: gerakan bertahap (misalnya berdiri, turun, lalu sujud), penggeser untuk menjalankan gerakan pelan-pelan, putar otomatis, dan penanda tujuh anggota sujud.
+- Hitungan tasbih, mode sholat layar penuh, geser kartu untuk pindah langkah, tab Bacaan yang bisa dicari, pengaturan (ukuran huruf Arab, latin, arti, mode hafalan, kecepatan), dan progres tersimpan.
 - Bacaan Arab, latin, dan arti untuk setiap langkah (iftitah "Allāhu akbaru kabīrā", i'tidal versi panjang, tasyahud, shalawat, doa sebelum salam).
 - Dalil dari Al-Qur'an dan hadis, tertaut ke quran.com dan sunnah.com.
 - Waktu dan jumlah rakaat, syarat sholat, 13 rukun, hal yang membatalkan, dan kuis.
