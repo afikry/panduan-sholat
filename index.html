@@ -48,10 +48,16 @@ main{max-width:1180px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
 .figcard{background:var(--sf2);border-radius:24px;padding:12px 14px 14px;position:sticky;top:76px;box-shadow:0 1px 0 var(--line)}
 @media(max-width:820px){.figcard{position:static}}
-.figwrap{position:relative;touch-action:pan-y}
+.figwrap{position:relative;touch-action:pan-y;background:#0f3b3a;border-radius:18px;overflow:hidden;padding-top:16px}
+.bubble{position:absolute;left:50%;top:44px;transform:translate(-50%,-8px) scale(.9);opacity:0;background:#e0b85a;color:#3d2c05;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;transition:opacity .25s,transform .3s cubic-bezier(.3,1.4,.5,1);pointer-events:none;z-index:2;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#e0b85a}
+.figcap{color:#cfe2df;font-size:14px;padding:2px 14px 12px;min-height:2.6em;margin:0}
+#halo{transform-box:fill-box;transform-origin:center;transform:scale(.6);opacity:0;transition:transform .6s ease,opacity .6s}
+#halo.on{transform:scale(1.1);opacity:.55}
 #fig{width:100%;height:auto;display:block;max-height:44vh;cursor:pointer}
-.tag{position:absolute;left:8px;top:8px;background:var(--tq);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px}
-.pips{position:absolute;right:8px;top:8px;display:flex;gap:5px}
+.tag{position:absolute;left:8px;top:8px;z-index:3;background:var(--tq);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px}
+.pips{position:absolute;right:8px;top:8px;z-index:3;display:flex;gap:5px}
 .pips span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:800;background:var(--sf2);transition:background .3s,transform .3s}
 .pips .on{background:var(--sf);border-color:var(--sf);color:#1a1200;transform:scale(1.12)}
 .pips .done{background:var(--tq);border-color:var(--tq);color:#fff}
@@ -104,15 +110,15 @@ body.focus .exit{display:flex}
 .exit{display:none;position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:30;background:var(--tqd);color:#fff;font-weight:700;gap:6px;align-items:center}
 
 /* figure */
-.mat{fill:light-dark(#b33a3a,#8f2f35)}.mat2{fill:none;stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
+.mat{fill:#9e3434}.mat2{fill:none;stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
 .fr{stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
-.archf{fill:var(--arch)}.archl{fill:none;stroke:var(--line);stroke-width:2}
+.archf{fill:#164d4b}.archl{fill:none;stroke:#1f5f5c;stroke-width:2}
 .limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.shirt{stroke:#fbfbf6}.outl{stroke:light-dark(#b9c8c8,#0a2a2e)}.sleeve2{stroke:#dfe6e4}.sar{stroke:url(#sar)}.sarf{stroke:url(#sar2)}.hand{stroke:var(--skin)}.peci{fill:#1b1b1b}.hair{fill:#1b1b1b}.brow{stroke:#1b1b1b;stroke-width:1.2}
+.shirt{stroke:#fbfbf6}.outl{stroke:#c4d3cf}.sleeve2{stroke:#dfe6e4}.sar{stroke:url(#sar)}.sarf{stroke:url(#sar2)}.hand{stroke:var(--skin)}.peci{fill:#1b1b1b}.hair{fill:#1b1b1b}.brow{stroke:#1b1b1b;stroke-width:1.2}
 .headc{fill:var(--skin)}.eye{fill:#1a1a1a}
-.shadow{fill:#000;opacity:.12}
+.shadow{fill:#06201f;opacity:.6}
 .arrow{stroke:var(--sf);fill:none;stroke-width:4;stroke-linecap:round}
-.lbl{fill:var(--mute);font:600 11px "Plus Jakarta Sans",sans-serif}
+.lbl{fill:#a9cbc6;font:600 11px "Plus Jakarta Sans",sans-serif}
 .fade{opacity:0;transition:opacity .4s}.fade.on{opacity:1}
 .dot{fill:var(--sf);transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
 #body.idle{animation:breathe 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -188,7 +194,9 @@ body.focus .exit{display:flex}
   <div class="stage">
    <div class="figcard">
     <div class="figwrap" id="figwrap">
+     <div class="bubble" id="bubble" aria-hidden="true"></div>
      <svg id="fig" viewBox="0 0 240 220" role="img" aria-label="Peragaan gerakan sholat"></svg>
+     <p class="figcap" id="figcap" aria-live="polite"></p>
      <span class="tag" id="tag"></span>
      <div class="pips" id="pips" aria-label="Rakaat"></div>
     </div>
@@ -348,7 +356,8 @@ const REP={ruku:3,sujud:3,sujud2:3};
 
 const fig=document.getElementById("fig");
 const lm=(id,c,w)=>`<path id="${id}" class="limb ${c}" stroke-width="${w}"/>`;
-fig.innerHTML=`<path class="archf" d="M50 196V86a70 70 0 0 1 140 0v110z"/><path class="archl" d="M62 196V90a58 58 0 0 1 116 0v106"/>
+fig.innerHTML=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#e0b85a"/><stop offset="1" stop-color="#e0b85a" stop-opacity="0"/></radialGradient></defs><path class="archf" d="M50 196V86a70 70 0 0 1 140 0v110z"/><path class="archl" d="M62 196V90a58 58 0 0 1 116 0v106"/>
+<circle id="halo" cx="110" cy="120" r="80" fill="url(#glow)"/>
 <ellipse class="shadow" id="shd" cx="110" cy="198" rx="40" ry="4"/>
 <rect class="mat" x="22" y="196" width="196" height="10" rx="3"/><rect class="mat2" x="26" y="198" width="188" height="6" rx="2"/><path d="M100 201l20-2.5 20 2.5-20 2.5z" fill="light-dark(#f6d38a,#e9c072)"/>
 ${Array.from({length:10},(_,i)=>`<path class="fr" d="M${24+i*21} 206v6"/>`).join("")}
@@ -356,7 +365,7 @@ ${Array.from({length:10},(_,i)=>`<path class="fr" d="M${24+i*21} 206v6"/>`).join
 <pattern id="sar2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#16503a"/><path d="M0 4h8M4 0v8" stroke="#0b3622" stroke-width="1.6"/></pattern></defs>
 <g id="body">${lm("aF","sleeve2",8)}${lm("hF","hand",6)}${lm("lF","sarf",12)}${lm("fF","hand",6)}
 ${lm("tOo","outl",27)}${lm("tO","shirt",24)}${lm("lN","sar",12)}${lm("fN","hand",6)}
-<g id="hd"><circle class="headc" r="${L.r}"/><path class="hair" d="M-11 -2a11 11 0 0 1 3-8l-1 6z"/><path class="peci" d="M-11 -5h21v-6a10 4 0 0 0-21 0z"/><circle class="eye" cx="7" cy="-1" r="1.6"/><path class="brow" d="M4 -4.5h5"/></g>
+<g id="hd"><circle class="headc" r="${L.r}"/><path class="hair" d="M-11 -2a11 11 0 0 1 3-8l-1 6z"/><path class="peci" d="M-11 -5h21v-6a10 4 0 0 0-21 0z"/><circle class="eye" cx="7" cy="-1" r="1.6"/><path class="brow" d="M4 -4.5h5"/><path d="M6 5q3 1.6 5-.4" fill="none" stroke="#7a4a2c" stroke-width="1.3" stroke-linecap="round"/></g>
 ${lm("aNo","outl",11)}${lm("aN","shirt",8)}${lm("hN","hand",7)}${lm("fg","hand",4)}</g>
 <g id="dots" class="fade">${[[160,196],[164,196],[112,196],[64,196],[70,196]].map(p=>`<circle class="dot" cx="${p[0]}" cy="${p[1]-2}" r="3.6"/>`).join("")}</g>
 <g id="gR" class="fade"><path class="arrow" d="M118 112q22-8 30 6"/><path class="arrow" d="M144 110l4 8-9 1"/><text class="lbl" x="140" y="102">kanan</text></g>
@@ -384,12 +393,27 @@ function drawPose(v){
 /* ---------- motion ---------- */
 let kf=["stand"],prog=1,anim=0,loopT=0,speed=1,perfTok=0;
 const ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+const spring=k=>{const c=1.25,c3=c+1;return 1+c3*(k-1)**3+c*(k-1)**2};
+/* spoken words + caption, like the jenazah app */
+const SAYW={takbir:"Allāhu akbar",kneel:"Allāhu akbar",sujud:"Allāhu akbar",sit:"Allāhu akbar",salR:"Assalāmu‘alaikum wa raḥmatullāh",salL:"Assalāmu‘alaikum wa raḥmatullāh"};
+const CAP={stand:"Berdiri tegak menghadap kiblat, pandangan ke tempat sujud.",takbir:"Kedua tangan diangkat sejajar telinga, telapak menghadap kiblat.",fold:"Tangan kanan di atas tangan kiri, bersedekap di dada.",ruku:"Punggung lurus dan rata, telapak tangan menggenggam lutut.",kneel:"Turun perlahan, lutut lebih dulu menyentuh lantai.",sujud:"Tujuh anggota menempel: dahi dan hidung, dua telapak tangan, dua lutut, dan ujung jari dua kaki.",sit:"Duduk iftirasy di atas kaki kiri, kaki kanan tegak.",tasy:"Duduk tasyahud, telunjuk kanan berisyarat.",salR:"Menoleh ke kanan sambil salam.",salL:"Menoleh ke kiri sambil salam."};
+let sayK="",curT="";
+function speak(name,p){
+ let w=SAYW[name]||"";
+ if(name==="takbir"&&curT==="itidal")w="Sami‘allāhu liman ḥamidah";
+ if(name==="takbir"&&curT==="ruku")w="Allāhu akbar";
+ if((name==="sit"||name==="kneel"||name==="sujud")&&p>=1&&kf.length<2)w="";
+ const b=G("bubble"),key=w;
+ if(key!==sayK){sayK=key;if(w){b.textContent=w;b.classList.add("on")}else b.classList.remove("on")}
+ G("halo").classList.toggle("on",name==="takbir");
+ const c=CAP[name]||"";if(G("figcap").textContent!==c)G("figcap").textContent=c;
+}
 function at(p){
  if(kf.length<2)return KP[kf[0]];
- const n=kf.length-1,x=Math.min(n-1e-9,p*n),i=Math.floor(x),k=ease(x-i),a=KP[kf[i]],b=KP[kf[i+1]];
+ const n=kf.length-1,x=Math.min(n-1e-9,p*n),i=Math.floor(x),k=i===n-1?spring(x-i):ease(x-i),a=KP[kf[i]],b=KP[kf[i+1]];
  return a.map((v,j)=>v+(b[j]-v)*k);
 }
-function show(p){prog=p;drawPose(at(p));G("scrub").value=Math.round(p*1000);const last=kf[kf.length-1];
+function show(p){prog=p;drawPose(at(p));{const n=kf.length-1,i=n<1?0:Math.min(n,Math.ceil(p*n-1e-6));speak(kf[Math.max(0,i)],p);if(p>=1&&!auto)setTimeout(()=>{if(prog>=1&&!auto&&sayK){G("bubble").classList.remove("on");sayK=""}},1400)}G("scrub").value=Math.round(p*1000);const last=kf[kf.length-1];
  G("dots").classList.toggle("on",last==="sujud"&&p>.97);G("gR").classList.toggle("on",last==="salR"&&p>.6);G("gL").classList.toggle("on",last==="salL"&&p>.6);
  G("body").classList.toggle("idle",p>=1)}
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
@@ -446,7 +470,7 @@ function render(move=true){
  $("strip").innerHTML=seq.map((s,j)=>`<button data-i="${j}" class="${j===st.i?'cur':st.seen[p.k+j]?'seen':''}">${j+1}. ${T[s.t].n}${s.t==='fatihah'||s.t==='ruku'?' (R'+s.r+')':''}</button>`).join("");
  const cb=$("strip").querySelector(".cur");if(cb)$("strip").scrollTo({left:cb.offsetLeft-$("strip").offsetLeft-40,behavior:"smooth"});
  linkAll(c);
- kf=KF[cur.t]||["stand"];if(move)perform();else show(1);
+ curT=cur.t;kf=KF[cur.t]||["stand"];if(move)perform();else show(1);
  save();
 }
 function go(d){const n=Math.max(0,Math.min(seq.length-1,st.i+d));if(n===st.i)return;dirn=d>0?"r":"l";st.i=n;st.cnt=0;render();dirn=""}
