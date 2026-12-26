@@ -108,8 +108,8 @@ body.focus .exit{display:flex}
 .fr{stroke:light-dark(#f6d38a,#e9c072);stroke-width:2}
 .archf{fill:var(--arch)}.archl{fill:none;stroke:var(--line);stroke-width:2}
 .limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.near{stroke:var(--fig)}.farl{stroke:var(--far)}.hand{stroke:var(--skin)}
-.headc{fill:var(--skin)}.cap{fill:#fff;stroke:var(--line);stroke-width:1}.eye{fill:#1a1a1a}
+.shirt{stroke:#fbfbf6}.outl{stroke:light-dark(#b9c8c8,#0a2a2e)}.sleeve2{stroke:#dfe6e4}.sar{stroke:url(#sar)}.sarf{stroke:url(#sar2)}.hand{stroke:var(--skin)}.peci{fill:#1b1b1b}.hair{fill:#1b1b1b}.brow{stroke:#1b1b1b;stroke-width:1.2}
+.headc{fill:var(--skin)}.eye{fill:#1a1a1a}
 .shadow{fill:#000;opacity:.12}
 .arrow{stroke:var(--sf);fill:none;stroke-width:4;stroke-linecap:round}
 .lbl{fill:var(--mute);font:600 11px "Plus Jakarta Sans",sans-serif}
@@ -350,11 +350,14 @@ const fig=document.getElementById("fig");
 const lm=(id,c,w)=>`<path id="${id}" class="limb ${c}" stroke-width="${w}"/>`;
 fig.innerHTML=`<path class="archf" d="M50 196V86a70 70 0 0 1 140 0v110z"/><path class="archl" d="M62 196V90a58 58 0 0 1 116 0v106"/>
 <ellipse class="shadow" id="shd" cx="110" cy="198" rx="40" ry="4"/>
-<rect class="mat" x="22" y="196" width="196" height="10" rx="3"/><rect class="mat2" x="26" y="198" width="188" height="6" rx="2"/>
+<rect class="mat" x="22" y="196" width="196" height="10" rx="3"/><rect class="mat2" x="26" y="198" width="188" height="6" rx="2"/><path d="M100 201l20-2.5 20 2.5-20 2.5z" fill="light-dark(#f6d38a,#e9c072)"/>
 ${Array.from({length:10},(_,i)=>`<path class="fr" d="M${24+i*21} 206v6"/>`).join("")}
-<g id="body">${lm("aF","farl",8)}${lm("lF","farl",11)}${lm("tO","near",24)}${lm("lN","near",11)}
-<g id="hd"><circle class="headc" r="${L.r}"/><path class="cap" d="M-11 -4a11 11 0 0 1 22 0z"/><circle class="eye" cx="7" cy="-1" r="1.6"/></g>
-${lm("aN","near",8)}${lm("hN","hand",7)}${lm("fg","hand",4)}</g>
+<defs><pattern id="sar" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1f6b45"/><path d="M0 4h8M4 0v8" stroke="#0f4a2c" stroke-width="1.6"/><path d="M0 0h8" stroke="#2f8a5c" stroke-width="1"/></pattern>
+<pattern id="sar2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#16503a"/><path d="M0 4h8M4 0v8" stroke="#0b3622" stroke-width="1.6"/></pattern></defs>
+<g id="body">${lm("aF","sleeve2",8)}${lm("hF","hand",6)}${lm("lF","sarf",12)}${lm("fF","hand",6)}
+${lm("tOo","outl",27)}${lm("tO","shirt",24)}${lm("lN","sar",12)}${lm("fN","hand",6)}
+<g id="hd"><circle class="headc" r="${L.r}"/><path class="hair" d="M-11 -2a11 11 0 0 1 3-8l-1 6z"/><path class="peci" d="M-11 -5h21v-6a10 4 0 0 0-21 0z"/><circle class="eye" cx="7" cy="-1" r="1.6"/><path class="brow" d="M4 -4.5h5"/></g>
+${lm("aNo","outl",11)}${lm("aN","shirt",8)}${lm("hN","hand",7)}${lm("fg","hand",4)}</g>
 <g id="dots" class="fade">${[[160,196],[164,196],[112,196],[64,196],[70,196]].map(p=>`<circle class="dot" cx="${p[0]}" cy="${p[1]-2}" r="3.6"/>`).join("")}</g>
 <g id="gR" class="fade"><path class="arrow" d="M118 112q22-8 30 6"/><path class="arrow" d="M144 110l4 8-9 1"/><text class="lbl" x="140" y="102">kanan</text></g>
 <g id="gL" class="fade"><path class="arrow" d="M88 112q-22-8-30 6"/><path class="arrow" d="M62 110l-4 8 9 1"/><text class="lbl" x="36" y="102">kiri</text></g>
@@ -367,9 +370,10 @@ function drawPose(v){
  const el=add(ash,U,L.u),wr=add(el,F,L.f),hd=add(wr,F,6);
  const kn=add(hip,Th,L.th),an=add(kn,S,L.s),to=add(an,Ft,L.ft);
  const o=[-4,-1];const off=p=>[p[0]+o[0],p[1]+o[1]];
- G("tO").setAttribute("d",pl(hip,sh));
- G("lN").setAttribute("d",pl(hip,kn,an,to));G("lF").setAttribute("d",pl(off(hip),off(kn),off(an),off(to)));
- G("aN").setAttribute("d",pl(ash,el,wr));G("aF").setAttribute("d",pl(off(ash),off(el),off(wr),off(hd)));
+ const SD=(id,d)=>G(id).setAttribute("d",d);
+ SD("tO",pl(hip,sh));SD("tOo",pl(hip,sh));
+ SD("lN",pl(hip,kn,an));SD("fN",pl(an,to));SD("lF",pl(off(hip),off(kn),off(an)));SD("fF",pl(off(an),off(to)));
+ SD("aN",pl(ash,el,wr));SD("aNo",pl(ash,el,wr));SD("aF",pl(off(ash),off(el),off(wr)));SD("hF",pl(off(wr),off(hd)));
  G("hN").setAttribute("d",pl(wr,hd));
  const ft=add(wr,F+(F>90?-60:60),7*fg);G("fg").setAttribute("d",pl(wr,ft));G("fg").style.opacity=fg;
  G("hd").setAttribute("transform",`translate(${hc[0].toFixed(1)} ${hc[1].toFixed(1)}) rotate(${(180-(T+hO)).toFixed(1)})`);
