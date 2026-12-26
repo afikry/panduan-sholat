@@ -8,7 +8,7 @@ Aplikasi web satu halaman untuk belajar sholat fardu langkah demi langkah, dalam
 - Figur beranimasi dengan rangka sendi: gerakan bertahap (misalnya berdiri, turun, lalu sujud), penggeser untuk menjalankan gerakan pelan-pelan, putar otomatis, dan penanda tujuh anggota sujud.
 - Hitungan tasbih, mode sholat layar penuh, geser kartu untuk pindah langkah, tab Bacaan yang bisa dicari, pengaturan (ukuran huruf Arab, latin, arti, mode hafalan, kecepatan), dan progres tersimpan.
 - Bacaan Arab, latin, dan arti untuk setiap langkah (iftitah "Allāhu akbaru kabīrā", i'tidal versi panjang, tasyahud, shalawat, doa sebelum salam).
-- Dalil dari Al-Qur'an dan hadis, tertaut ke quran.com dan sunnah.com.
+- Dalil di setiap bacaan, baik di langkah praktik maupun di tab Bacaan, dari Al-Qur'an dan hadis, tertaut ke quran.com dan sunnah.com. Riwayat yang sanadnya dinilai lemah diberi catatan beserta alternatif yang sahih.
 - Waktu dan jumlah rakaat, syarat sholat, 13 rukun, hal yang membatalkan, dan kuis.
 
 Urutan mengikuti tata cara yang umum diajarkan di Indonesia (mazhab Syafi'i).
