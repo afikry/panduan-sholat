@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#075a63">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Panduan Sholat">
 <title>Panduan sholat interaktif</title>
 <meta name="claude:search" content="Aplikasi panduan sholat fardu siap pakai dalam bahasa Indonesia. Pengguna memilih Subuh, Zuhur, Asar, Magrib atau Isya lalu mengikuti tiap gerakan lewat figur beranimasi yang bisa digeser, dengan hitungan tasbih, mode sholat layar penuh, bacaan Arab, latin, arti, dan dalil yang tertaut ke quran.com dan sunnah.com. Ada tab bacaan yang bisa dicari, panduan syarat, rukun, waktu dan pembatal sholat, serta kuis. Tampilan aplikasi ponsel bertab bawah berwarna pirus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -583,6 +589,7 @@ function start(d){
   st.p=int(st.p,PR.length-1);st.i=int(st.i,build(PR[st.p]).length-1);st.cnt=int(st.cnt,3);st.seen=obj(st.seen);st.quiz=obj(st.quiz)}
  set=st.set;applySet();rq();rlist();render(false);route();
 }
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&window.top===window&&!/claude/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 addEventListener("claude:export",e=>e.detail?.setRows?.("#strip",seq.map((s,j)=>({Langkah:j+1,Rakaat:s.r,Nama:T[s.t].n,Arab:T[s.t].ar,Latin:T[s.t].lat,Arti:T[s.t].art,Dalil:T[s.t].s}))));

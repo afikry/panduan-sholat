@@ -20,3 +20,12 @@ Buka `index.html` langsung di peramban. Tidak perlu instalasi; hanya font yang d
 ## Catatan
 
 Nomor hadis mengikuti penomoran yang umum dipakai (Fuad Abdul Baqi untuk Muslim, Fathul Bari untuk Al-Bukhari). Silakan periksakan isi kepada guru atau ustaz sebelum dipakai untuk mengajar.
+
+## Pasang di iPhone
+
+Aplikasi ini adalah PWA: bisa dipasang ke layar utama dan dibuka tanpa internet.
+
+1. Aktifkan GitHub Pages: Settings → Pages → Source "Deploy from a branch" → branch `main`, folder `/ (root)`.
+2. Buka `https://afikry.github.io/panduan-sholat/` di **Safari** iPhone.
+3. Ketuk tombol **Bagikan** → **Tambah ke Layar Utama** → **Tambah**.
+4. Buka sekali saat online; setelah itu aplikasi tetap jalan dalam mode pesawat.
