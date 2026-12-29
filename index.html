@@ -88,6 +88,11 @@ input[type=range]{flex:1;accent-color:var(--sf);height:44px}
 .card.l>*{animation-name:fromL}.card.r>*{animation-name:fromR}
 .kick{color:var(--tq);font-weight:800;font-size:14px}
 .read{background:var(--card);border-radius:18px;padding:14px 16px;margin:12px 0;position:relative}
+.listen{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;background:#0f3b3a;color:#f2f7f6;border:0;margin-bottom:6px}
+.listen .i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.listen[aria-pressed=true]{background:#e0b85a;color:#3d2c05}
+.listen[aria-pressed=true] span:after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:currentColor;animation:pulse 1s ease-in-out infinite}
+.listen small{font-weight:600;opacity:.85;margin-left:4px}
 .ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;font-size:var(--arsz);line-height:2.05;text-align:right;margin:0 0 6px}
 .lat{font-style:italic;color:var(--lz);font-weight:600}
 .art{color:var(--mute)}
@@ -461,9 +466,41 @@ const link=h=>h.replace(/Al-Bukhari no\. (\d+)/g,(m,n)=>A("https://sunnah.com/bu
  .replace(/QS\. [A-Za-z'\- ]+ \[(\d+)\]: (\d+)/g,(m,a,b)=>A(`https://quran.com/${a}/${b}`,m));
 const linkAll=r=>r.querySelectorAll(".src:not([data-lk]),.ex:not([data-lk])").forEach(e=>{e.dataset.lk=1;e.innerHTML=link(e.innerHTML)});
 
+/* ---------- audio recitation ---------- */
+// Al-Fatihah & Al-Ikhlas: rekaman qari Mishary Alafasy per ayat (everyayah.com, cadangan cdn.islamic.network).
+// Bacaan lain (doa, dzikir): suara Arab bawaan perangkat (speechSynthesis).
+const QARI={"Membaca Al-Fatihah":[[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7]],"Membaca surah pendek":[[112,1],[112,2],[112,3],[112,4]]};
+const GLOB={1:0,112:6221};
+const pad=n=>String(n).padStart(3,"0");
+const qUrls=([s,a])=>[`https://everyayah.com/data/Alafasy_128kbps/${pad(s)}${pad(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${GLOB[s]+a}.mp3`];
+const au=new Audio();au.preload="auto";
+let aTok=0,aBtn=null;
+function aStop(){aTok++;au.pause();au.removeAttribute("src");try{speechSynthesis.cancel()}catch(e){}
+ if(aBtn){aBtn.setAttribute("aria-pressed","false");aBtn.querySelector("span").textContent="Dengarkan"}aBtn=null}
+function aMark(b,txt){aBtn=b;b.setAttribute("aria-pressed","true");b.querySelector("span").textContent=txt}
+function playQ(list,b){const tk=++aTok;aMark(b,"Berhenti");let i=0,alt=0;
+ const next=()=>{if(tk!==aTok)return;if(i>=list.length){aStop();return}let dead=false;const f=()=>{if(dead)return;dead=true;fail()};au.onerror=f;au.src=qUrls(list[i])[alt];au.play().catch(f)};
+ const fail=()=>{if(tk!==aTok)return;if(alt===0){alt=1;next()}else{aStop();toast("Audio tidak bisa diputar. Periksa koneksi internet.")}};
+ au.onended=()=>{if(tk!==aTok)return;i++;alt=0;next()};next()}
+function arVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/^ar(-|_|$)/i.test(v.lang)&&/maged|majed|tarik/i.test(v.name))||vs.find(v=>/^ar/i.test(v.lang))}
+function playTTS(text,b){if(!("speechSynthesis" in window)){toast("Perangkat ini belum mendukung suara bacaan.");return}
+ const tk=++aTok;const parts=text.replace(/[۝۞]/g,"،").split(/[،.]\s*/).map(s=>s.trim()).filter(Boolean);
+ const v=arVoice();if(!v&&speechSynthesis.getVoices().length){toast("Suara bahasa Arab belum terpasang di perangkat ini.")}
+ aMark(b,"Berhenti");let i=0;
+ const say=()=>{if(tk!==aTok)return;if(i>=parts.length){aStop();return}
+  const u=new SpeechSynthesisUtterance(parts[i++]);u.lang="ar-SA";if(v)u.voice=v;u.rate=.75;u.onend=say;u.onerror=()=>{if(tk===aTok)aStop()};speechSynthesis.speak(u)};
+ speechSynthesis.cancel();say()}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest(".listen");if(!b)return;e.stopPropagation();
+ if(b===aBtn){aStop();return}aStop();
+ const name=b.dataset.n,q=QARI[name];
+ if(q)playQ(q,b);else{const ar=b.closest(".read").querySelector(".ar");if(ar)playTTS(ar.textContent,b)}},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)aStop()});
+
 /* ---------- practice ---------- */
-function reading(t){return t.ar?`<div class="read"><button type="button" class="reveal">Tampilkan/sembunyikan bacaan</button><p class="ar" lang="ar">${t.ar}</p><p class="lat">${t.lat}</p><p class="art">${t.art}</p></div>`:""}
+function reading(t){return t.ar?`<div class="read"><button type="button" class="listen" data-n="${esc(t.n)}" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Dengarkan</span></button><button type="button" class="reveal">Tampilkan/sembunyikan bacaan</button><p class="ar" lang="ar">${t.ar}</p><p class="lat">${t.lat}</p><p class="art">${t.art}</p></div>`:""}
 function render(move=true){
+ aStop();
  const fa=document.activeElement,fk=!fa||!fa.dataset?null:fa.dataset.p!=null?`#pick [data-p="${fa.dataset.p}"]`:fa.dataset.i!=null?`#strip [data-i="${fa.dataset.i}"]`:["next","prev","cnt"].includes(fa.id)?"#"+fa.id:null;
  const p=PR[st.p];seq=build(p);if(st.i>=seq.length)st.i=0;
  const cur=seq[st.i],t=T[cur.t];st.seen[p.k+st.i]=1;
@@ -531,7 +568,7 @@ document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement
 
 /* ---------- views ---------- */
 const VIEWS=["praktik","bacaan","panduan","kuis"];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"praktik";
+function route(){aStop();const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"praktik";
  VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
  document.querySelectorAll(".tabs a").forEach(a=>{a.classList.toggle("on",a.dataset.v===v);a.setAttribute("aria-current",a.dataset.v===v?"page":"false")});
  if(v!=="praktik"){stopAuto();stopMotion()}else perform();
